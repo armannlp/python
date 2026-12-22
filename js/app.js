@@ -4,11 +4,16 @@ const I18N = {
     dashTitle: "Choose Your Stage",
     dashSub: "All levels are unlocked. Earn points by solving Python challenges!",
     back: "← Back to Dashboard",
+    prevLevel: "← Previous Level",
+    nextLevel: "Next Level →",
     hint: "Show Hint",
     run: "▶ Run & Check",
     toggle: "فارسی",
     completed: "Completed",
     start: "Open",
+    levelLabel: (lvl) => `Level ${lvl}`,
+    pointsBadge: (pts) => `+${pts} pts`,
+    scoreLabel: (pts) => `${pts} pts`,
     pass: "Awesome! Output matches. You earned points!",
     fail: "Not quite yet. Check your output and try again."
   },
@@ -16,11 +21,16 @@ const I18N = {
     dashTitle: "مرحله خود را انتخاب کنید",
     dashSub: "همه مراحل از ابتدا باز هستند. با حل چالش‌های پایتون امتیاز بگیرید!",
     back: "بازگشت به داشبورد →",
+    prevLevel: "مرحله قبلی ←",
+    nextLevel: "→ مرحله بعدی",
     hint: "نمایش راهنما",
     run: "▶ اجرا و بررسی",
     toggle: "English",
     completed: "تکمیل‌شده",
     start: "شروع",
+    levelLabel: (lvl) => `سطح ${lvl}`,
+    pointsBadge: (pts) => `${pts}+ امتیاز`,
+    scoreLabel: (pts) => `${pts} امتیاز`,
     pass: "آفرین! خروجی درست است و امتیاز گرفتید!",
     fail: "هنوز درست نیست. خروجی را بررسی کنید و دوباره تلاش کنید."
   }
@@ -50,13 +60,66 @@ async function loadLevels() {
   allLevels = loaded;
 }
 
+function ensureLevelNavButtons() {
+  const lessonView = document.getElementById("lesson-view");
+  if (document.getElementById("level-nav-bar")) return;
+
+  const navBar = document.createElement("div");
+  navBar.id = "level-nav-bar";
+  navBar.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap;";
+
+  const backBtn = document.getElementById("btn-back");
+  const stepGroup = document.createElement("div");
+  stepGroup.style.cssText = "display:flex; gap:0.5rem;";
+
+  const prevBtn = document.createElement("button");
+  prevBtn.id = "btn-prev-level";
+  prevBtn.className = "btn-outline";
+  prevBtn.dataset.i18n = "prevLevel";
+
+  const nextBtn = document.createElement("button");
+  nextBtn.id = "btn-next-level";
+  nextBtn.className = "btn-outline";
+  nextBtn.dataset.i18n = "nextLevel";
+
+  stepGroup.appendChild(prevBtn);
+  stepGroup.appendChild(nextBtn);
+
+  backBtn.parentNode.insertBefore(navBar, backBtn);
+  navBar.appendChild(backBtn);
+  navBar.appendChild(stepGroup);
+
+  prevBtn.addEventListener("click", () => {
+    const idx = allLevels.findIndex((l) => l.id === activeLevel?.id);
+    if (idx > 0) openLesson(allLevels[idx - 1]);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    const idx = allLevels.findIndex((l) => l.id === activeLevel?.id);
+    if (idx !== -1 && idx < allLevels.length - 1) openLesson(allLevels[idx + 1]);
+  });
+}
+
+function updateLevelNavState() {
+  const prevBtn = document.getElementById("btn-prev-level");
+  const nextBtn = document.getElementById("btn-next-level");
+  if (!prevBtn || !nextBtn || !activeLevel) return;
+
+  const idx = allLevels.findIndex((l) => l.id === activeLevel.id);
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx === -1 || idx >= allLevels.length - 1;
+  prevBtn.style.opacity = prevBtn.disabled ? "0.4" : "1";
+  nextBtn.style.opacity = nextBtn.disabled ? "0.4" : "1";
+}
+
 function updateLessonTexts() {
   if (!activeLevel) return;
   const { lang } = Storage.get();
-  document.getElementById("lesson-points").textContent = `+${activeLevel.points} pts`;
+  document.getElementById("lesson-points").textContent = I18N[lang].pointsBadge(activeLevel.points);
   document.getElementById("lesson-title").textContent = activeLevel.title?.[lang] || activeLevel.title?.en || "";
   document.getElementById("lesson-desc").textContent = activeLevel.description?.[lang] || activeLevel.description?.en || "";
   document.getElementById("lesson-hint").textContent = activeLevel.hints?.[lang] || activeLevel.hints?.en || "";
+  updateLevelNavState();
 }
 
 function applyLang() {
@@ -66,7 +129,9 @@ function applyLang() {
   document.getElementById("lang-toggle").textContent = I18N[lang].toggle;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
-    if (I18N[lang][key]) el.textContent = I18N[lang][key];
+    if (typeof I18N[lang][key] === "string") {
+      el.textContent = I18N[lang][key];
+    }
   });
   renderDashboard();
   updateLessonTexts();
@@ -79,8 +144,8 @@ function renderDashboard() {
   const totalCount = allLevels.length;
   const playerLevel = Math.floor(state.score / 200) + 1;
 
-  document.getElementById("stat-score").textContent = `${state.score} pts`;
-  document.getElementById("stat-level").textContent = `Level ${playerLevel}`;
+  document.getElementById("stat-score").textContent = I18N[lang].scoreLabel(state.score);
+  document.getElementById("stat-level").textContent = I18N[lang].levelLabel(playerLevel);
   document.getElementById("progress-label").textContent = `${completedCount} / ${totalCount}`;
   document.getElementById("overall-progress").style.width =
     totalCount ? `${(completedCount / totalCount) * 100}%` : "0%";
@@ -102,7 +167,7 @@ function renderDashboard() {
         const card = document.createElement("div");
         card.className = `card level-card ${isDone ? "completed" : ""}`;
         card.innerHTML = `
-          <div class="badge">${isDone ? "✅ " + I18N[lang].completed : "+" + level.points + " pts"}</div>
+          <div class="badge">${isDone ? "✅ " + I18N[lang].completed : I18N[lang].pointsBadge(level.points)}</div>
           <h3>${level.title?.[lang] || level.title?.en || level.id}</h3>
           <small>${I18N[lang].start} →</small>
         `;
@@ -136,7 +201,8 @@ function goHome() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  // Bind controls first so UI interactions always work
+  ensureLevelNavButtons();
+
   document.getElementById("lang-toggle").addEventListener("click", () => {
     const current = Storage.get().lang;
     Storage.setLang(current === "en" ? "fa" : "en");
