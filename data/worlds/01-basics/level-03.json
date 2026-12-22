@@ -1,0 +1,19 @@
+{
+  "id": "w1-l3",
+  "worldId": "world-1",
+  "points": 150,
+  "title": {
+    "en": "String Concatenation",
+    "fa": "چسباندن رشته‌ها"
+  },
+  "description": {
+    "en": "Combine the strings 'Py' and 'thon' using + and print the result.",
+    "fa": "دو رشته 'Py' و 'thon' را با عملگر + به هم بچسبانید و نتیجه را چاپ کنید."
+  },
+  "starterCode": "part1 = 'Py'\npart2 = 'thon'\n# Combine and print\n",
+  "expectedOutput": "Python",
+  "hints": {
+    "en": "Use print(part1 + part2) to join both strings with no space in between.",
+    "fa": "برای چسباندن دو رشته بدون فاصله از print(part1 + part2) استفاده کنید."
+  }
+}
