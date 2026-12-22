@@ -1,0 +1,19 @@
+{
+  "id": "w2-l2",
+  "worldId": "world-2",
+  "points": 200,
+  "title": {
+    "en": "Sum of Numbers",
+    "fa": "جمع اعداد در حلقه"
+  },
+  "description": {
+    "en": "Calculate the sum of numbers from 1 to 5 (1 + 2 + 3 + 4 + 5) using a loop and print the total.",
+    "fa": "مجموع اعداد ۱ تا ۵ (۱ + ۲ + ۳ + ۴ + ۵) را با یک حلقه محاسبه کنید و مقدار نهایی را چاپ کنید."
+  },
+  "starterCode": "total = 0\nfor n in range(1, 6):\n    # add n to total\n    pass\n\nprint(total)\n",
+  "expectedOutput": "15",
+  "hints": {
+    "en": "Inside the loop, use total += n so total accumulates 1 + 2 + 3 + 4 + 5.",
+    "fa": "داخل حلقه از total += n استفاده کنید تا مجموع ۱ تا ۵ در total جمع شود."
+  }
+}
