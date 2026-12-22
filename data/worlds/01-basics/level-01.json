@@ -13,7 +13,7 @@
   "starterCode": "# Write your code below\nprint('')",
   "expectedOutput": "Hello World",
   "hints": {
-    "en": "Make sure the capitalization matches exactly: Hello World",
-    "fa": "دقت کنید حروف بزرگ و کوچک دقیقا مانند Hello World باشد."
+    "en": "Put 'Hello World' inside the parentheses and quotes of print(), matching capitalization.",
+    "fa": "عبارت 'Hello World' را داخل پرانتز و گیومه تابع print() بنویسید و به حروف بزرگ و کوچک دقت کنید."
   }
 }
