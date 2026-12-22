@@ -11,11 +11,12 @@ const I18N = {
     toggle: "فارسی",
     completed: "Completed",
     start: "Open",
-    levelLabel: (lvl) => `Level ${lvl}`,
+    levelLabel: (lvl) => `⭐ Level ${lvl}`,
     pointsBadge: (pts) => `+${pts} pts`,
-    scoreLabel: (pts) => `${pts} pts`,
+    scoreLabel: (pts) => `🏆 ${pts} pts`,
     pass: "Awesome! Output matches. You earned points!",
-    fail: "Not quite yet. Check your output and try again."
+    fail: "Not quite yet. Check your output and try again.",
+    victoryVoice: "Victory! Awesome job solving this Python challenge!"
   },
   fa: {
     dashTitle: "مرحله خود را انتخاب کنید",
@@ -28,11 +29,12 @@ const I18N = {
     toggle: "English",
     completed: "تکمیل‌شده",
     start: "شروع",
-    levelLabel: (lvl) => `سطح ${lvl}`,
+    levelLabel: (lvl) => `⭐ سطح ${lvl}`,
     pointsBadge: (pts) => `${pts}+ امتیاز`,
-    scoreLabel: (pts) => `${pts} امتیاز`,
+    scoreLabel: (pts) => `🏆 ${pts} امتیاز`,
     pass: "آفرین! خروجی درست است و امتیاز گرفتید!",
-    fail: "هنوز درست نیست. خروجی را بررسی کنید و دوباره تلاش کنید."
+    fail: "هنوز درست نیست. خروجی را بررسی کنید و دوباره تلاش کنید.",
+    victoryVoice: "پیروزی! آفرین، این چالش پایتون را با موفقیت حل کردید!"
   }
 };
 
@@ -60,44 +62,35 @@ async function loadLevels() {
   allLevels = loaded;
 }
 
-function ensureLevelNavButtons() {
-  const lessonView = document.getElementById("lesson-view");
-  if (document.getElementById("level-nav-bar")) return;
+function triggerConfetti() {
+  const colors = ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#a855f7", "#ec4899"];
+  const layer = document.createElement("div");
+  layer.className = "confetti-layer";
 
-  const navBar = document.createElement("div");
-  navBar.id = "level-nav-bar";
-  navBar.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap;";
+  for (let i = 0; i < 70; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 220}px`);
+    piece.style.setProperty("--spin", `${(Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540)}deg`);
+    piece.style.setProperty("--fall-duration", `${1.3 + Math.random() * 1.1}s`);
+    piece.style.animationDelay = `${Math.random() * 0.25}s`;
+    layer.appendChild(piece);
+  }
 
-  const backBtn = document.getElementById("btn-back");
-  const stepGroup = document.createElement("div");
-  stepGroup.style.cssText = "display:flex; gap:0.5rem;";
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 2700);
+}
 
-  const prevBtn = document.createElement("button");
-  prevBtn.id = "btn-prev-level";
-  prevBtn.className = "btn-outline";
-  prevBtn.dataset.i18n = "prevLevel";
-
-  const nextBtn = document.createElement("button");
-  nextBtn.id = "btn-next-level";
-  nextBtn.className = "btn-outline";
-  nextBtn.dataset.i18n = "nextLevel";
-
-  stepGroup.appendChild(prevBtn);
-  stepGroup.appendChild(nextBtn);
-
-  backBtn.parentNode.insertBefore(navBar, backBtn);
-  navBar.appendChild(backBtn);
-  navBar.appendChild(stepGroup);
-
-  prevBtn.addEventListener("click", () => {
-    const idx = allLevels.findIndex((l) => l.id === activeLevel?.id);
-    if (idx > 0) openLesson(allLevels[idx - 1]);
-  });
-
-  nextBtn.addEventListener("click", () => {
-    const idx = allLevels.findIndex((l) => l.id === activeLevel?.id);
-    if (idx !== -1 && idx < allLevels.length - 1) openLesson(allLevels[idx + 1]);
-  });
+function speakVictory(lang) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(I18N[lang].victoryVoice);
+  utterance.lang = lang === "fa" ? "fa-IR" : "en-US";
+  utterance.rate = 1.05;
+  utterance.pitch = 1.15;
+  window.speechSynthesis.speak(utterance);
 }
 
 function updateLevelNavState() {
@@ -108,8 +101,6 @@ function updateLevelNavState() {
   const idx = allLevels.findIndex((l) => l.id === activeLevel.id);
   prevBtn.disabled = idx <= 0;
   nextBtn.disabled = idx === -1 || idx >= allLevels.length - 1;
-  prevBtn.style.opacity = prevBtn.disabled ? "0.4" : "1";
-  nextBtn.style.opacity = nextBtn.disabled ? "0.4" : "1";
 }
 
 function updateLessonTexts() {
@@ -182,7 +173,7 @@ function renderDashboard() {
 
 function openLesson(level) {
   activeLevel = level;
-  document.getElementById("world-theme").href = level._world?.theme || "css/themes/forest.css";
+  document.getElementById("world-theme").href = level._world?.theme || "";
   document.getElementById("dashboard-view").classList.add("hidden");
   document.getElementById("lesson-view").classList.remove("hidden");
 
@@ -194,22 +185,35 @@ function openLesson(level) {
 
 function goHome() {
   activeLevel = null;
-  document.getElementById("world-theme").href = "css/themes/forest.css";
+  document.getElementById("world-theme").href = "";
   document.getElementById("lesson-view").classList.add("hidden");
   document.getElementById("dashboard-view").classList.remove("hidden");
   renderDashboard();
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  ensureLevelNavButtons();
-
   document.getElementById("lang-toggle").addEventListener("click", () => {
     const current = Storage.get().lang;
     Storage.setLang(current === "en" ? "fa" : "en");
     applyLang();
   });
+
   document.getElementById("btn-back").addEventListener("click", goHome);
   document.getElementById("nav-home").addEventListener("click", goHome);
+
+  document.getElementById("btn-next-level").addEventListener("click", () => {
+    const idx = allLevels.findIndex((l) => l.id === activeLevel?.id);
+    if (idx !== -1 && idx < allLevels.length - 1) {
+      openLesson(allLevels[idx + 1]);
+    }
+  });
+
+  document.getElementById("btn-prev-level").addEventListener("click", () => {
+    const idx = allLevels.findIndex((l) => l.id === activeLevel?.id);
+    if (idx > 0) {
+      openLesson(allLevels[idx - 1]);
+    }
+  });
 
   document.getElementById("btn-run").addEventListener("click", async () => {
     if (!activeLevel) return;
@@ -225,6 +229,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       banner.textContent = I18N[lang].pass;
       banner.className = "pass";
       renderDashboard();
+      triggerConfetti();
+      speakVictory(lang);
     } else {
       banner.textContent = I18N[lang].fail;
       banner.className = "fail";
