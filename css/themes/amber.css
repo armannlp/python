@@ -1,0 +1,10 @@
+/* css/themes/amber.css - Distinct warm amber/gold theme for World 1 */
+:root {
+  --bg: #171108;
+  --card: #271c0d;
+  --text: #fffbeb;
+  --muted: #fcd34d;
+  --accent: #f59e0b;
+  --accent-secondary: #fbbf24;
+  --border: #5c3d14;
+}
