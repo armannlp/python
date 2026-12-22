@@ -5,8 +5,9 @@ const MANIFEST = {
       theme: "css/themes/forest.css",
       title: { en: "World 1: Emerald Basics", fa: "جهان ۱: مبانی زمردی" },
       levels: [
-        "data/worlds/01-basics/level-01.json"
-        // Upload a new JSON file and add its path right here!
+        "data/worlds/01-basics/level-01.json",
+        "data/worlds/01-basics/level-02.json",
+        "data/worlds/01-basics/level-03.json"
       ]
     },
     {
@@ -14,7 +15,8 @@ const MANIFEST = {
       theme: "css/themes/cyber.css",
       title: { en: "World 2: Cyber Loops", fa: "جهان ۲: حلقه‌های سایبری" },
       levels: [
-        "data/worlds/02-loops/level-01.json"
+        "data/worlds/02-loops/level-01.json",
+        "data/worlds/02-loops/level-02.json"
       ]
     }
   ]
