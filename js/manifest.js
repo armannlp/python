@@ -2,8 +2,8 @@ const MANIFEST = {
   worlds: [
     {
       id: "world-1",
-      theme: "css/themes/forest.css",
-      title: { en: "World 1: Emerald Basics", fa: "جهان ۱: مبانی زمردی" },
+      theme: "css/themes/amber.css",
+      title: { en: "World 1: Amber Basics", fa: "جهان ۱: مبانی کهربایی" },
       levels: [
         "data/worlds/01-basics/level-01.json",
         "data/worlds/01-basics/level-02.json",
