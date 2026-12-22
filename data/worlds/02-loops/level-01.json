@@ -1,19 +1,19 @@
 {
-  "id": "w1-l3",
-  "worldId": "world-1",
+  "id": "w2-l1",
+  "worldId": "world-2",
   "points": 150,
   "title": {
-    "en": "String Concatenation",
-    "fa": "چسباندن رشته‌ها"
+    "en": "Counting with range()",
+    "fa": "شمارش با range()"
   },
   "description": {
-    "en": "Combine the strings 'Py' and 'thon' using + and print the result.",
-    "fa": "دو رشته 'Py' و 'thon' را با عملگر + به هم بچسبانید و نتیجه را چاپ کنید."
+    "en": "Use a for loop with range(3) to print each number on its own line (0, 1, 2).",
+    "fa": "با یک حلقه for و range(3) اعداد ۰، ۱ و ۲ را هر کدام در یک خط جداگانه چاپ کنید."
   },
-  "starterCode": "part1 = 'Py'\npart2 = 'thon'\n# Combine and print\n",
-  "expectedOutput": "Python",
+  "starterCode": "for i in range(3):\n    # print i\n    pass\n",
+  "expectedOutput": "0\n1\n2",
   "hints": {
-    "en": "Use print(part1 + part2) to join both strings with no space in between.",
-    "fa": "برای چسباندن دو رشته بدون فاصله از print(part1 + part2) استفاده کنید."
+    "en": "Replace pass with print(i), keeping the 4-space indentation.",
+    "fa": "به جای pass عبارت print(i) را بنویسید و تورفتگی ۴ کاراکتری را حفظ کنید."
   }
 }
