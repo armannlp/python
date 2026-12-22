@@ -33,13 +33,30 @@ async function loadLevels() {
   const loaded = [];
   for (const world of MANIFEST.worlds) {
     for (const path of world.levels) {
-      const res = await fetch(path);
-      const level = await res.json();
-      level._world = world;
-      loaded.push(level);
+      try {
+        const res = await fetch(path);
+        if (!res.ok) {
+          console.warn(`Could not load level (${res.status}): ${path}`);
+          continue;
+        }
+        const level = await res.json();
+        level._world = world;
+        loaded.push(level);
+      } catch (err) {
+        console.warn(`Invalid JSON or fetch error for ${path}:`, err);
+      }
     }
   }
   allLevels = loaded;
+}
+
+function updateLessonTexts() {
+  if (!activeLevel) return;
+  const { lang } = Storage.get();
+  document.getElementById("lesson-points").textContent = `+${activeLevel.points} pts`;
+  document.getElementById("lesson-title").textContent = activeLevel.title?.[lang] || activeLevel.title?.en || "";
+  document.getElementById("lesson-desc").textContent = activeLevel.description?.[lang] || activeLevel.description?.en || "";
+  document.getElementById("lesson-hint").textContent = activeLevel.hints?.[lang] || activeLevel.hints?.en || "";
 }
 
 function applyLang() {
@@ -52,7 +69,7 @@ function applyLang() {
     if (I18N[lang][key]) el.textContent = I18N[lang][key];
   });
   renderDashboard();
-  if (activeLevel) openLesson(activeLevel);
+  updateLessonTexts();
 }
 
 function renderDashboard() {
@@ -74,7 +91,7 @@ function renderDashboard() {
   MANIFEST.worlds.forEach((world) => {
     const section = document.createElement("div");
     section.className = "world-section";
-    section.innerHTML = `<h2 class="world-header">${world.title[lang]}</h2>`;
+    section.innerHTML = `<h2 class="world-header">${world.title?.[lang] || world.title?.en || world.id}</h2>`;
     const grid = document.createElement("div");
     grid.className = "levels-grid";
 
@@ -86,10 +103,10 @@ function renderDashboard() {
         card.className = `card level-card ${isDone ? "completed" : ""}`;
         card.innerHTML = `
           <div class="badge">${isDone ? "✅ " + I18N[lang].completed : "+" + level.points + " pts"}</div>
-          <h3>${level.title[lang]}</h3>
+          <h3>${level.title?.[lang] || level.title?.en || level.id}</h3>
           <small>${I18N[lang].start} →</small>
         `;
-        card.onclick = () => openLesson(level);
+        card.addEventListener("click", () => openLesson(level));
         grid.appendChild(card);
       });
 
@@ -100,16 +117,12 @@ function renderDashboard() {
 
 function openLesson(level) {
   activeLevel = level;
-  const { lang } = Storage.get();
-  document.getElementById("world-theme").href = level._world.theme;
+  document.getElementById("world-theme").href = level._world?.theme || "css/themes/forest.css";
   document.getElementById("dashboard-view").classList.add("hidden");
   document.getElementById("lesson-view").classList.remove("hidden");
 
-  document.getElementById("lesson-points").textContent = `+${level.points} pts`;
-  document.getElementById("lesson-title").textContent = level.title[lang];
-  document.getElementById("lesson-desc").textContent = level.description[lang];
-  document.getElementById("lesson-hint").textContent = level.hints[lang];
-  document.getElementById("code-editor").value = level.starterCode;
+  updateLessonTexts();
+  document.getElementById("code-editor").value = level.starterCode || "";
   document.getElementById("console-output").textContent = "";
   document.getElementById("result-banner").className = "hidden";
 }
@@ -123,19 +136,17 @@ function goHome() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  await loadLevels();
-  applyLang();
-  initPyodide();
-
-  document.getElementById("lang-toggle").onclick = () => {
+  // Bind controls first so UI interactions always work
+  document.getElementById("lang-toggle").addEventListener("click", () => {
     const current = Storage.get().lang;
     Storage.setLang(current === "en" ? "fa" : "en");
     applyLang();
-  };
-  document.getElementById("btn-back").onclick = goHome;
-  document.getElementById("nav-home").onclick = goHome;
+  });
+  document.getElementById("btn-back").addEventListener("click", goHome);
+  document.getElementById("nav-home").addEventListener("click", goHome);
 
-  document.getElementById("btn-run").onclick = async () => {
+  document.getElementById("btn-run").addEventListener("click", async () => {
+    if (!activeLevel) return;
     const code = document.getElementById("code-editor").value;
     const { output, error } = await runPythonCode(code);
     const consoleEl = document.getElementById("console-output");
@@ -152,5 +163,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       banner.textContent = I18N[lang].fail;
       banner.className = "fail";
     }
-  };
+  });
+
+  applyLang();
+  await loadLevels();
+  renderDashboard();
+  initPyodide();
 });
