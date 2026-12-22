@@ -1,1 +1,19 @@
-
+{
+  "id": "w1-l1",
+  "worldId": "world-1",
+  "points": 100,
+  "title": {
+    "en": "Hello, Python!",
+    "fa": "سلام، پایتون!"
+  },
+  "description": {
+    "en": "Use the print() function to output 'Hello World' to the console.",
+    "fa": "از تابع print() استفاده کنید تا عبارت 'Hello World' را در خروجی چاپ کنید."
+  },
+  "starterCode": "# Write your code below\nprint('')",
+  "expectedOutput": "Hello World",
+  "hints": {
+    "en": "Make sure the capitalization matches exactly: Hello World",
+    "fa": "دقت کنید حروف بزرگ و کوچک دقیقا مانند Hello World باشد."
+  }
+}
