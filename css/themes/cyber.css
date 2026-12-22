@@ -1,1 +1,7 @@
-
+/* css/themes/cyber.css */
+:root {
+  --bg: #0c0a1d;
+  --card: #181433;
+  --accent: #f472b6;
+  --border: #312763;
+}
