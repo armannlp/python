@@ -1,1 +1,7 @@
-
+/* css/themes/forest.css */
+:root {
+  --bg: #071a14;
+  --card: #0d2b22;
+  --accent: #34d399;
+  --border: #174e3d;
+}
