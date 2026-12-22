@@ -1,1 +1,19 @@
-
+{
+  "id": "w1-l2",
+  "worldId": "world-1",
+  "points": 100,
+  "title": {
+    "en": "Variables & Math",
+    "fa": "متغیرها و ریاضیات"
+  },
+  "description": {
+    "en": "Create two variables, x = 7 and y = 8, and print their sum.",
+    "fa": "دو متغیر با مقادیر x = 7 و y = 8 بسازید و حاصل جمع آن‌ها را چاپ کنید."
+  },
+  "starterCode": "x = 7\ny = 8\n# Print x + y\n",
+  "expectedOutput": "15",
+  "hints": {
+    "en": "Pass x + y directly into print() without quotation marks.",
+    "fa": "عبارت x + y را بدون گیومه مستقیماً داخل print() قرار دهید."
+  }
+}
