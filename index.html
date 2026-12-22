@@ -1,1 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyQuest | Bilingual Python Playground</title>
+  <!-- Fonts: Inter (EN), Vazirmatn (FA), JetBrains Mono (Code) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css" />
+  <!-- Dynamic per-world theme stylesheet -->
+  <link id="world-theme" rel="stylesheet" href="css/themes/forest.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="nav-home">🐍 PyQuest</div>
+    <div class="stats">
+      <span id="stat-level">Level 1</span>
+      <span id="stat-score">0 pts</span>
+      <button id="lang-toggle" class="btn-outline">فارسی</button>
+    </div>
+  </header>
 
+  <main class="container">
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard-view">
+      <div class="hero">
+        <h1 data-i18n="dashTitle">Choose Your Stage</h1>
+        <p data-i18n="dashSub">All levels are unlocked. Earn points by solving Python challenges!</p>
+        <div class="progress-bar-wrap">
+          <div id="overall-progress" class="progress-bar-fill"></div>
+        </div>
+        <small id="progress-label">0 / 0 completed</small>
+      </div>
+      <div id="worlds-container" class="worlds-grid"></div>
+    </section>
+
+    <!-- LESSON / PLAYGROUND VIEW -->
+    <section id="lesson-view" class="hidden">
+      <button id="btn-back" class="btn-outline" data-i18n="back">← Back to Dashboard</button>
+      <div class="lesson-layout">
+        <div class="lesson-info card">
+          <div class="badge" id="lesson-points">+100 pts</div>
+          <h2 id="lesson-title"></h2>
+          <p id="lesson-desc"></p>
+          <details class="hint-box">
+            <summary data-i18n="hint">Show Hint</summary>
+            <p id="lesson-hint"></p>
+          </details>
+        </div>
+
+        <div class="lesson-editor card">
+          <textarea id="code-editor" spellcheck="false"></textarea>
+          <div class="editor-actions">
+            <button id="btn-run" class="btn-primary" data-i18n="run">▶ Run & Check</button>
+            <span id="pyodide-status">Loading Python...</span>
+          </div>
+          <pre id="console-output" class="console"></pre>
+          <div id="result-banner" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Load Pyodide (In-browser Python) -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="js/manifest.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/pyodide-runner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
