@@ -16,7 +16,8 @@ const I18N = {
     scoreLabel: (pts) => `🏆 ${pts} pts`,
     pass: "Awesome! Output matches. You earned points!",
     fail: "Not quite yet. Check your output and try again.",
-    victoryVoice: "Victory! Awesome job solving this Python challenge!"
+    victoryVoice: "Victory! Awesome job solving this Python challenge!",
+    shortcutFail: "Output matches, but use the required variables/operations instead of hardcoding the answer."
   },
   fa: {
     dashTitle: "مرحله خود را انتخاب کنید",
@@ -34,7 +35,8 @@ const I18N = {
     scoreLabel: (pts) => `🏆 ${pts} امتیاز`,
     pass: "آفرین! خروجی درست است و امتیاز گرفتید!",
     fail: "هنوز درست نیست. خروجی را بررسی کنید و دوباره تلاش کنید.",
-    victoryVoice: "پیروزی! آفرین، این چالش پایتون را با موفقیت حل کردید!"
+    victoryVoice: "پیروزی! آفرین، این چالش پایتون را با موفقیت حل کردید!",
+    shortcutFail: "خروجی درست است، اما به جای نوشتن مستقیم جواب از متغیرها و عملیات خواسته‌شده استفاده کنید."
   }
 };
 
