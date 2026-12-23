@@ -1,0 +1,19 @@
+{
+  "id": "w1-l5",
+  "worldId": "world-1",
+  "points": 200,
+  "title": {
+    "en": "Lists & Indexing",
+    "fa": "لیست‌ها و اندیس‌دهی"
+  },
+  "description": {
+    "en": "Given the list items = ['apple', 'banana', 'cherry'], print the second item.",
+    "fa": "با توجه به لیست items = ['apple', 'banana', 'cherry']، دومین عنصر لیست را چاپ کنید."
+  },
+  "starterCode": "items = ['apple', 'banana', 'cherry']\n# Print the second item (index 1)\n",
+  "expectedOutput": "banana",
+  "hints": {
+    "en": "Python lists are 0-indexed, so 'apple' is at index 0 and 'banana' is at index 1.",
+    "fa": "اندیس لیست‌ها در پایتون از ۰ شروع می‌شود؛ پس 'apple' در اندیس ۰ و 'banana' در اندیس ۱ است."
+  }
+}
