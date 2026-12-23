@@ -1,4 +1,6 @@
 // js/app.js
+const QUESTION_BONUS_POINTS = 20;
+
 const I18N = {
   en: {
     dashTitle: "Choose Your Stage",
@@ -13,8 +15,14 @@ const I18N = {
     start: "Open",
     levelLabel: (lvl) => `⭐ Level ${lvl}`,
     pointsBadge: (pts) => `+${pts} pts`,
+    bonusBadge: (pts) => `+${pts} bonus pts`,
     scoreLabel: (pts) => `🏆 ${pts} pts`,
+    practiceTitle: "10-Question Practice",
+    questionCounter: (idx, total, doneCount) => `Q ${idx}/${total} (${doneCount}/${total} done)`,
+    selectOptionFirst: "Please choose an answer option first.",
     pass: "Awesome! Output matches. You earned points!",
+    questionPass: (pts) => `Great job! Question solved (+${pts} bonus pts)!`,
+    alreadySolvedQuestion: "Correct! You already claimed the bonus points for this question.",
     fail: "Not quite yet. Check your output and try again.",
     shortcutFail: "Output matches, but use the required variables/operations instead of hardcoding the answer.",
     victoryVoice: "Victory! Awesome job solving this Python challenge!"
@@ -32,8 +40,14 @@ const I18N = {
     start: "شروع",
     levelLabel: (lvl) => `⭐ سطح ${lvl}`,
     pointsBadge: (pts) => `${pts}+ امتیاز`,
+    bonusBadge: (pts) => `${pts}+ امتیاز اضافه`,
     scoreLabel: (pts) => `🏆 ${pts} امتیاز`,
+    practiceTitle: "تمرین ۱۰ سوالی",
+    questionCounter: (idx, total, doneCount) => `سوال ${idx} از ${total} (${doneCount}/${total} انجام‌شده)`,
+    selectOptionFirst: "لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید.",
     pass: "آفرین! خروجی درست است و امتیاز گرفتید!",
+    questionPass: (pts) => `عالی بود! سوال حل شد (${pts}+ امتیاز اضافه)!`,
+    alreadySolvedQuestion: "درست است! امتیاز اضافه این سوال قبلاً ثبت شده است.",
     fail: "هنوز درست نیست. خروجی را بررسی کنید و دوباره تلاش کنید.",
     shortcutFail: "خروجی درست است، اما به جای نوشتن مستقیم جواب از متغیرها و عملیات خواسته‌شده استفاده کنید.",
     victoryVoice: "پیروزی! آفرین، این چالش پایتون را با موفقیت حل کردید!"
@@ -42,6 +56,29 @@ const I18N = {
 
 let allLevels = [];
 let activeLevel = null;
+let activeQuestionIndex = 0; // 0..9 when a question tab is selected, or -1 for main level challenge
+let selectedQuizIndex = null;
+
+function getState() {
+  const base = Storage.get();
+  return {
+    lang: base.lang || "en",
+    completed: base.completed || {},
+    completedQuestions: base.completedQuestions || {},
+    score: Number(base.score) || 0
+  };
+}
+
+function awardQuestionPoints(questionId, pts) {
+  const state = getState();
+  if (state.completedQuestions[questionId]) {
+    return { awarded: false, state };
+  }
+  state.completedQuestions[questionId] = true;
+  state.score += pts;
+  Storage.save(state);
+  return { awarded: true, state };
+}
 
 async function loadLevels() {
   const loaded = [];
@@ -95,6 +132,151 @@ function speakVictory(lang) {
   window.speechSynthesis.speak(utterance);
 }
 
+function ensureQuestionStripUI() {
+  if (document.getElementById("question-strip-wrap")) return;
+
+  const lessonInfo = document.querySelector(".lesson-info");
+  const editorCard = document.querySelector(".lesson-editor");
+  const codeEditor = document.getElementById("code-editor");
+  if (!lessonInfo || !editorCard || !codeEditor) return;
+
+  const stripWrap = document.createElement("div");
+  stripWrap.id = "question-strip-wrap";
+  stripWrap.className = "question-strip-wrap hidden";
+  stripWrap.innerHTML = `
+    <div class="question-strip-header">
+      <span id="q-strip-title"></span>
+      <span id="q-strip-counter"></span>
+    </div>
+    <div id="question-tabs" class="question-tabs"></div>
+    <div id="question-prompt-box" class="question-prompt-box hidden">
+      <div class="badge" id="q-bonus-badge"></div>
+      <p id="q-prompt-text"></p>
+    </div>
+  `;
+  lessonInfo.appendChild(stripWrap);
+
+  const quizBox = document.createElement("div");
+  quizBox.id = "quiz-options";
+  quizBox.className = "quiz-options hidden";
+  editorCard.insertBefore(quizBox, codeEditor);
+}
+
+function getActiveQuestion() {
+  if (!activeLevel || !Array.isArray(activeLevel.questions) || activeQuestionIndex < 0) {
+    return null;
+  }
+  return activeLevel.questions[activeQuestionIndex] || null;
+}
+
+function renderQuizOptions(question, lang) {
+  const quizBox = document.getElementById("quiz-options");
+  const codeEditor = document.getElementById("code-editor");
+  if (!quizBox || !codeEditor) return;
+
+  if (!question || question.type !== "quiz") {
+    quizBox.classList.add("hidden");
+    quizBox.innerHTML = "";
+    codeEditor.classList.remove("hidden");
+    return;
+  }
+
+  codeEditor.classList.add("hidden");
+  quizBox.classList.remove("hidden");
+  quizBox.innerHTML = "";
+
+  const opts = question.options?.[lang] || question.options?.en || [];
+  opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `quiz-option-btn ${selectedQuizIndex === idx ? "selected" : ""}`;
+    btn.textContent = optText;
+    btn.addEventListener("click", () => {
+      selectedQuizIndex = idx;
+      renderQuizOptions(question, lang);
+    });
+    quizBox.appendChild(btn);
+  });
+}
+
+function selectQuestionTab(index) {
+  if (!activeLevel || !Array.isArray(activeLevel.questions)) return;
+  activeQuestionIndex = index;
+  selectedQuizIndex = null;
+
+  const q = getActiveQuestion();
+  const { lang } = getState();
+
+  document.getElementById("console-output").textContent = "";
+  document.getElementById("result-banner").className = "hidden";
+
+  if (q) {
+    const bonusPts = q.points || QUESTION_BONUS_POINTS;
+    document.getElementById("q-bonus-badge").textContent = I18N[lang].bonusBadge(bonusPts);
+    document.getElementById("q-prompt-text").textContent = q.prompt?.[lang] || q.prompt?.en || "";
+    document.getElementById("lesson-hint").textContent = q.hint?.[lang] || q.hints?.[lang] || q.hint?.en || "";
+    if (q.type === "code") {
+      document.getElementById("code-editor").value = q.starterCode || "";
+    }
+    renderQuizOptions(q, lang);
+  } else {
+    document.getElementById("lesson-hint").textContent = activeLevel.hints?.[lang] || activeLevel.hints?.en || "";
+    document.getElementById("code-editor").value = activeLevel.starterCode || "";
+    renderQuizOptions(null, lang);
+  }
+
+  renderQuestionStrip();
+}
+
+function renderQuestionStrip() {
+  ensureQuestionStripUI();
+  const stripWrap = document.getElementById("question-strip-wrap");
+  if (!stripWrap) return;
+
+  const questions = activeLevel?.questions;
+  if (!activeLevel || !Array.isArray(questions) || questions.length === 0) {
+    stripWrap.classList.add("hidden");
+    renderQuizOptions(null, getState().lang);
+    return;
+  }
+
+  const state = getState();
+  const lang = state.lang;
+  const doneCount = questions.filter((q) => !!state.completedQuestions[q.id]).length;
+
+  stripWrap.classList.remove("hidden");
+  document.getElementById("q-strip-title").textContent = I18N[lang].practiceTitle;
+
+  const currentDisplayNum = activeQuestionIndex >= 0 ? activeQuestionIndex + 1 : 0;
+  document.getElementById("q-strip-counter").textContent =
+    I18N[lang].questionCounter(currentDisplayNum, questions.length, doneCount);
+
+  const tabsEl = document.getElementById("question-tabs");
+  tabsEl.innerHTML = "";
+
+  questions.forEach((q, idx) => {
+    const isDone = !!state.completedQuestions[q.id];
+    const isActive = activeQuestionIndex === idx;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `q-tab ${isActive ? "active" : ""} ${isDone ? "q-done" : ""}`;
+    btn.textContent = `${idx + 1}${isDone ? " ✓" : ""}`;
+    btn.addEventListener("click", () => selectQuestionTab(idx));
+    tabsEl.appendChild(btn);
+  });
+
+  const promptBox = document.getElementById("question-prompt-box");
+  const activeQ = getActiveQuestion();
+  if (activeQ) {
+    const bonusPts = activeQ.points || QUESTION_BONUS_POINTS;
+    promptBox.classList.remove("hidden");
+    document.getElementById("q-bonus-badge").textContent = I18N[lang].bonusBadge(bonusPts);
+    document.getElementById("q-prompt-text").textContent = activeQ.prompt?.[lang] || activeQ.prompt?.en || "";
+  } else {
+    promptBox.classList.add("hidden");
+  }
+}
+
 function updateLevelNavState() {
   const prevBtn = document.getElementById("btn-prev-level");
   const nextBtn = document.getElementById("btn-next-level");
@@ -107,16 +289,23 @@ function updateLevelNavState() {
 
 function updateLessonTexts() {
   if (!activeLevel) return;
-  const { lang } = Storage.get();
+  const { lang } = getState();
+  const activeQ = getActiveQuestion();
+
   document.getElementById("lesson-points").textContent = I18N[lang].pointsBadge(activeLevel.points);
   document.getElementById("lesson-title").textContent = activeLevel.title?.[lang] || activeLevel.title?.en || "";
   document.getElementById("lesson-desc").textContent = activeLevel.description?.[lang] || activeLevel.description?.en || "";
-  document.getElementById("lesson-hint").textContent = activeLevel.hints?.[lang] || activeLevel.hints?.en || "";
+  document.getElementById("lesson-hint").textContent = activeQ
+    ? (activeQ.hint?.[lang] || activeQ.hints?.[lang] || activeQ.hint?.en || "")
+    : (activeLevel.hints?.[lang] || activeLevel.hints?.en || "");
+
   updateLevelNavState();
+  renderQuestionStrip();
+  renderQuizOptions(activeQ, lang);
 }
 
 function applyLang() {
-  const { lang } = Storage.get();
+  const { lang } = getState();
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
   document.getElementById("lang-toggle").textContent = I18N[lang].toggle;
@@ -131,7 +320,7 @@ function applyLang() {
 }
 
 function renderDashboard() {
-  const state = Storage.get();
+  const state = getState();
   const lang = state.lang;
   const completedCount = Object.keys(state.completed).length;
   const totalCount = allLevels.length;
@@ -175,18 +364,26 @@ function renderDashboard() {
 
 function openLesson(level) {
   activeLevel = level;
+  activeQuestionIndex = Array.isArray(level.questions) && level.questions.length > 0 ? 0 : -1;
+  selectedQuizIndex = null;
+
   document.getElementById("world-theme").href = level._world?.theme || "";
   document.getElementById("dashboard-view").classList.add("hidden");
   document.getElementById("lesson-view").classList.remove("hidden");
 
-  updateLessonTexts();
-  document.getElementById("code-editor").value = level.starterCode || "";
+  const firstQ = getActiveQuestion();
+  document.getElementById("code-editor").value = firstQ?.type === "code"
+    ? (firstQ.starterCode || "")
+    : (level.starterCode || "");
   document.getElementById("console-output").textContent = "";
   document.getElementById("result-banner").className = "hidden";
+  updateLessonTexts();
 }
 
 function goHome() {
   activeLevel = null;
+  activeQuestionIndex = -1;
+  selectedQuizIndex = null;
   document.getElementById("world-theme").href = "";
   document.getElementById("lesson-view").classList.add("hidden");
   document.getElementById("dashboard-view").classList.remove("hidden");
@@ -194,8 +391,10 @@ function goHome() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  ensureQuestionStripUI();
+
   document.getElementById("lang-toggle").addEventListener("click", () => {
-    const current = Storage.get().lang;
+    const current = getState().lang;
     Storage.setLang(current === "en" ? "fa" : "en");
     applyLang();
   });
@@ -219,11 +418,60 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("btn-run").addEventListener("click", async () => {
     if (!activeLevel) return;
-    const code = document.getElementById("code-editor").value;
     const consoleEl = document.getElementById("console-output");
     const banner = document.getElementById("result-banner");
-    const { lang } = Storage.get();
+    const { lang } = getState();
+    const activeQ = getActiveQuestion();
 
+    // Grade an active practice question (1..10)
+    if (activeQ) {
+      if (activeQ.type === "quiz") {
+        if (selectedQuizIndex === null) {
+          banner.textContent = I18N[lang].selectOptionFirst;
+          banner.className = "fail";
+          return;
+        }
+        const opts = activeQ.options?.[lang] || activeQ.options?.en || [];
+        consoleEl.textContent = opts[selectedQuizIndex] || "";
+
+        if (selectedQuizIndex === activeQ.answerIndex) {
+          const pts = activeQ.points || QUESTION_BONUS_POINTS;
+          const { awarded } = awardQuestionPoints(activeQ.id, pts);
+          banner.textContent = awarded ? I18N[lang].questionPass(pts) : I18N[lang].alreadySolvedQuestion;
+          banner.className = "pass";
+          renderDashboard();
+          renderQuestionStrip();
+          triggerConfetti();
+          speakVictory(lang);
+        } else {
+          banner.textContent = I18N[lang].fail;
+          banner.className = "fail";
+        }
+        return;
+      }
+
+      const code = document.getElementById("code-editor").value;
+      const { output, error } = await runPythonCode(code);
+      consoleEl.textContent = error ? `Error:\n${error}` : output || "(no output)";
+
+      if (!error && output === activeQ.expectedOutput) {
+        const pts = activeQ.points || QUESTION_BONUS_POINTS;
+        const { awarded } = awardQuestionPoints(activeQ.id, pts);
+        banner.textContent = awarded ? I18N[lang].questionPass(pts) : I18N[lang].alreadySolvedQuestion;
+        banner.className = "pass";
+        renderDashboard();
+        renderQuestionStrip();
+        triggerConfetti();
+        speakVictory(lang);
+      } else {
+        banner.textContent = I18N[lang].fail;
+        banner.className = "fail";
+      }
+      return;
+    }
+
+    // Grade main level challenge
+    const code = document.getElementById("code-editor").value;
     if (Array.isArray(activeLevel.testCases) && activeLevel.testCases.length > 0) {
       if (activeLevel.validation && typeof checkCodeStructure === "function") {
         const structCheck = await checkCodeStructure(code, activeLevel.validation);
