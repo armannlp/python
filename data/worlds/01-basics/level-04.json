@@ -1,0 +1,19 @@
+{
+  "id": "w1-l4",
+  "worldId": "world-1",
+  "points": 150,
+  "title": {
+    "en": "String Length & Uppercase",
+    "fa": "طول رشته و حروف بزرگ"
+  },
+  "description": {
+    "en": "Store 'pyquest' in a variable called word, and print it in ALL CAPS.",
+    "fa": "عبارت 'pyquest' را در متغیری به نام word ذخیره کنید و آن را با حروف بزرگ چاپ کنید."
+  },
+  "starterCode": "word = 'pyquest'\n# Print word in uppercase\n",
+  "expectedOutput": "PYQUEST",
+  "hints": {
+    "en": "Use the .upper() string method: print(word.upper()).",
+    "fa": "از متد .upper() روی رشته استفاده کنید: print(word.upper())."
+  }
+}
