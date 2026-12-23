@@ -15,5 +15,156 @@
   "hints": {
     "en": "Python lists are 0-indexed, so 'apple' is at index 0 and 'banana' is at index 1.",
     "fa": "اندیس لیست‌ها در پایتون از ۰ شروع می‌شود؛ پس 'apple' در اندیس ۰ و 'banana' در اندیس ۱ است."
-  }
+  },
+  "questions": [
+    {
+      "id": "w1-l5-q1",
+      "type": "code",
+      "prompt": {
+        "en": "Print the second item from items = ['apple', 'banana', 'cherry'].",
+        "fa": "دومین عنصر لیست items = ['apple', 'banana', 'cherry'] را چاپ کنید."
+      },
+      "starterCode": "items = ['apple', 'banana', 'cherry']\n",
+      "expectedOutput": "banana",
+      "hint": {
+        "en": "Use print(items[1]).",
+        "fa": "از print(items[1]) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l5-q2",
+      "type": "code",
+      "prompt": {
+        "en": "Print the last item of nums = [10, 20, 30, 40] using negative indexing.",
+        "fa": "آخرین عنصر لیست nums = [10, 20, 30, 40] را با اندیس منفی چاپ کنید."
+      },
+      "starterCode": "nums = [10, 20, 30, 40]\n",
+      "expectedOutput": "40",
+      "hint": {
+        "en": "Index -1 always refers to the last element.",
+        "fa": "اندیس ‎-۱ همیشه به آخرین عنصر اشاره می‌کند."
+      }
+    },
+    {
+      "id": "w1-l5-q3",
+      "type": "code",
+      "prompt": {
+        "en": "Print the number of elements in colors = ['red', 'green', 'blue'].",
+        "fa": "تعداد عناصر لیست colors = ['red', 'green', 'blue'] را چاپ کنید."
+      },
+      "starterCode": "colors = ['red', 'green', 'blue']\n",
+      "expectedOutput": "3",
+      "hint": {
+        "en": "Use print(len(colors)).",
+        "fa": "از print(len(colors)) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l5-q4",
+      "type": "quiz",
+      "prompt": {
+        "en": "What is the index of the first element in a Python list?",
+        "fa": "اندیس اولین عنصر در یک لیست پایتون چیست؟"
+      },
+      "options": {
+        "en": ["0", "1", "-1", "len(list)"],
+        "fa": ["0", "1", "-1", "len(list)"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Python uses zero-based indexing.",
+        "fa": "اندیس‌دهی در پایتون از صفر شروع می‌شود."
+      }
+    },
+    {
+      "id": "w1-l5-q5",
+      "type": "code",
+      "prompt": {
+        "en": "Append 50 to scores = [10, 20] and print the last item.",
+        "fa": "عدد ۵۰ را به انتهای scores = [10, 20] اضافه کنید و آخرین عنصر را چاپ کنید."
+      },
+      "starterCode": "scores = [10, 20]\n",
+      "expectedOutput": "50",
+      "hint": {
+        "en": "Use scores.append(50) then print(scores[-1]).",
+        "fa": "از scores.append(50) و سپس print(scores[-1]) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l5-q6",
+      "type": "code",
+      "prompt": {
+        "en": "Print the sum of the first and third elements of vals = [5, 100, 15].",
+        "fa": "مجموع عنصر اول و سوم لیست vals = [5, 100, 15] را چاپ کنید."
+      },
+      "starterCode": "vals = [5, 100, 15]\n",
+      "expectedOutput": "20",
+      "hint": {
+        "en": "Use print(vals[0] + vals[2]).",
+        "fa": "از print(vals[0] + vals[2]) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l5-q7",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which method removes and returns the last item of a list?",
+        "fa": "کدام متد آخرین عنصر لیست را حذف و برمی‌گرداند؟"
+      },
+      "options": {
+        "en": [".pop()", ".remove_last()", ".delete()", ".shift()"],
+        "fa": [".pop()", ".remove_last()", ".delete()", ".shift()"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "List has a pop() method.",
+        "fa": "لیست‌ها متد pop() دارند."
+      }
+    },
+    {
+      "id": "w1-l5-q8",
+      "type": "code",
+      "prompt": {
+        "en": "Print the first item of letters = ['x', 'y', 'z'].",
+        "fa": "اولین عنصر لیست letters = ['x', 'y', 'z'] را چاپ کنید."
+      },
+      "starterCode": "letters = ['x', 'y', 'z']\n",
+      "expectedOutput": "x",
+      "hint": {
+        "en": "Use print(letters[0]).",
+        "fa": "از print(letters[0]) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l5-q9",
+      "type": "code",
+      "prompt": {
+        "en": "Change nums[1] = 99 in nums = [1, 2, 3] and print nums[1].",
+        "fa": "در nums = [1, 2, 3] مقدار nums[1] را به ۹۹ تغییر دهید و nums[1] را چاپ کنید."
+      },
+      "starterCode": "nums = [1, 2, 3]\n",
+      "expectedOutput": "99",
+      "hint": {
+        "en": "Assign nums[1] = 99 and print(nums[1]).",
+        "fa": "بنوسید nums[1] = 99 و سپس print(nums[1])."
+      }
+    },
+    {
+      "id": "w1-l5-q10",
+      "type": "quiz",
+      "prompt": {
+        "en": "What error occurs if you access an index outside the range of a list?",
+        "fa": "اگر به اندیسی خارج از محدوده لیست دسترسی پیدا کنید چه خطایی رخ می‌دهد؟"
+      },
+      "options": {
+        "en": ["IndexError", "KeyError", "ValueError", "TypeError"],
+        "fa": ["خطای IndexError", "خطای KeyError", "خطای ValueError", "خطای TypeError"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Out-of-range list indices raise IndexError.",
+        "fa": "اندیس نامعتبر لیست باعث IndexError می‌شود."
+      }
+    }
+  ]
 }
