@@ -15,5 +15,156 @@
   "hints": {
     "en": "Use the .upper() string method: print(word.upper()).",
     "fa": "از متد .upper() روی رشته استفاده کنید: print(word.upper())."
-  }
+  },
+  "questions": [
+    {
+      "id": "w1-l4-q1",
+      "type": "code",
+      "prompt": {
+        "en": "Store 'pyquest' in word and print it in uppercase.",
+        "fa": "'pyquest' را در word ذخیره کنید و با حروف بزرگ چاپ کنید."
+      },
+      "starterCode": "word = 'pyquest'\n",
+      "expectedOutput": "PYQUEST",
+      "hint": {
+        "en": "Use print(word.upper()).",
+        "fa": "از print(word.upper()) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l4-q2",
+      "type": "code",
+      "prompt": {
+        "en": "Print the length of 'python' using len().",
+        "fa": "طول رشته 'python' را با len() چاپ کنید."
+      },
+      "starterCode": "text = 'python'\n",
+      "expectedOutput": "6",
+      "hint": {
+        "en": "Use print(len(text)).",
+        "fa": "از print(len(text)) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l4-q3",
+      "type": "code",
+      "prompt": {
+        "en": "Convert 'HELLO WORLD' to lowercase and print it.",
+        "fa": "'HELLO WORLD' را به حروف کوچک تبدیل کرده و چاپ کنید."
+      },
+      "starterCode": "msg = 'HELLO WORLD'\n",
+      "expectedOutput": "hello world",
+      "hint": {
+        "en": "Use print(msg.lower()).",
+        "fa": "از print(msg.lower()) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l4-q4",
+      "type": "quiz",
+      "prompt": {
+        "en": "What does len('amber') return?",
+        "fa": "تابع len('amber') چه عددی برمی‌گرداند؟"
+      },
+      "options": {
+        "en": ["5", "4", "6", "0"],
+        "fa": ["5", "4", "6", "0"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Count the 5 letters: a-m-b-e-r.",
+        "fa": "تعداد حروف را بشمارید: ۵ حرف."
+      }
+    },
+    {
+      "id": "w1-l4-q5",
+      "type": "code",
+      "prompt": {
+        "en": "Capitalize the first letter of 'hello world' using .capitalize() and print it.",
+        "fa": "حرف اول 'hello world' را با .capitalize() بزرگ کنید و چاپ کنید."
+      },
+      "starterCode": "s = 'hello world'\n",
+      "expectedOutput": "Hello world",
+      "hint": {
+        "en": "Use print(s.capitalize()).",
+        "fa": "از print(s.capitalize()) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l4-q6",
+      "type": "code",
+      "prompt": {
+        "en": "Replace 'cat' with 'dog' in 'my cat' and print the result.",
+        "fa": "در رشته 'my cat' کلمه 'cat' را با 'dog' جایگزین کرده و چاپ کنید."
+      },
+      "starterCode": "pet = 'my cat'\n",
+      "expectedOutput": "my dog",
+      "hint": {
+        "en": "Use print(pet.replace('cat', 'dog')).",
+        "fa": "از print(pet.replace('cat', 'dog')) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l4-q7",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which method capitalizes the first letter of every word?",
+        "fa": "کدام متد حرف اول هر کلمه را بزرگ می‌کند؟"
+      },
+      "options": {
+        "en": [".title()", ".upper()", ".capitalize()", ".casefold()"],
+        "fa": [".title()", ".upper()", ".capitalize()", ".casefold()"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "The method name is title().",
+        "fa": "نام این متد title() است."
+      }
+    },
+    {
+      "id": "w1-l4-q8",
+      "type": "code",
+      "prompt": {
+        "en": "Print the length of 'abc' multiplied by 10.",
+        "fa": "طول رشته 'abc' را در ۱۰ ضرب کرده و چاپ کنید."
+      },
+      "starterCode": "w = 'abc'\n",
+      "expectedOutput": "30",
+      "hint": {
+        "en": "len('abc') is 3; 3 * 10 is 30.",
+        "fa": "طول 'abc' برابر ۳ است؛ ۳ * ۱۰ می‌شود ۳۰."
+      }
+    },
+    {
+      "id": "w1-l4-q9",
+      "type": "code",
+      "prompt": {
+        "en": "Strip extra spaces from '  code  ' and print 'code'.",
+        "fa": "فاصله‌های اضافی '  code  ' را حذف کرده و 'code' را چاپ کنید."
+      },
+      "starterCode": "raw = '  code  '\n",
+      "expectedOutput": "code",
+      "hint": {
+        "en": "Use print(raw.strip()).",
+        "fa": "از print(raw.strip()) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l4-q10",
+      "type": "quiz",
+      "prompt": {
+        "en": "What does 'banana'.count('a') return?",
+        "fa": "مقدار 'banana'.count('a') چیست؟"
+      },
+      "options": {
+        "en": ["3", "2", "1", "6"],
+        "fa": ["3", "2", "1", "6"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "The letter 'a' appears three times in 'banana'.",
+        "fa": "حرف 'a' سه بار در 'banana' تکرار شده است."
+      }
+    }
+  ]
 }
