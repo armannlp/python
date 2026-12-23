@@ -1,0 +1,19 @@
+{
+  "id": "w2-l3",
+  "worldId": "world-2",
+  "points": 200,
+  "title": {
+    "en": "Even Numbers in a Loop",
+    "fa": "اعداد زوج در حلقه"
+  },
+  "description": {
+    "en": "Use a loop to print the even numbers from 2 to 6 (2, 4, 6), each on a new line.",
+    "fa": "با یک حلقه اعداد زوج ۲ تا ۶ (۲، ۴ و ۶) را هر کدام در یک خط جدید چاپ کنید."
+  },
+  "starterCode": "for num in range(2, 7, 2):\n    # print num\n    pass\n",
+  "expectedOutput": "2\n4\n6",
+  "hints": {
+    "en": "range(2, 7, 2) starts at 2, stops before 7, and steps by 2. Replace pass with print(num).",
+    "fa": "تابع range(2, 7, 2) از ۲ شروع می‌شود، قبل از ۷ متوقف می‌شود و با گام ۲ جلو می‌رود. pass را با print(num) جایگزین کنید."
+  }
+}
