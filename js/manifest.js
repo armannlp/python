@@ -7,7 +7,10 @@ const MANIFEST = {
       levels: [
         "data/worlds/01-basics/level-01.json",
         "data/worlds/01-basics/level-02.json",
-        "data/worlds/01-basics/level-03.json"
+        "data/worlds/01-basics/level-03.json",
+        "data/worlds/01-basics/level-04.json",
+        "data/worlds/01-basics/level-05.json"
+        
       ]
     },
     {
@@ -16,7 +19,8 @@ const MANIFEST = {
       title: { en: "World 2: Cyber Loops", fa: "جهان ۲: حلقه‌های سایبری" },
       levels: [
         "data/worlds/02-loops/level-01.json",
-        "data/worlds/02-loops/level-02.json"
+        "data/worlds/02-loops/level-02.json",
+        "data/worlds/02-loops/level-03.json"
       ]
     }
   ]
