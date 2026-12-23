@@ -218,29 +218,65 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   document.getElementById("btn-run").addEventListener("click", async () => {
-    if (!activeLevel) return;
-    const code = document.getElementById("code-editor").value;
-    const { output, error } = await runPythonCode(code);
-    const consoleEl = document.getElementById("console-output");
-    const banner = document.getElementById("result-banner");
-    const { lang } = Storage.get();
+  if (!activeLevel) return;
+  const code = document.getElementById("code-editor").value;
+  const consoleEl = document.getElementById("console-output");
+  const banner = document.getElementById("result-banner");
+  const { lang } = Storage.get();
 
-    consoleEl.textContent = error ? `Error:\n${error}` : output || "(no output)";
-    if (!error && output === activeLevel.expectedOutput) {
-      Storage.markCompleted(activeLevel.id, activeLevel.points);
-      banner.textContent = I18N[lang].pass;
-      banner.className = "pass";
-      renderDashboard();
-      triggerConfetti();
-      speakVictory(lang);
-    } else {
+  if (Array.isArray(activeLevel.testCases) && activeLevel.testCases.length > 0) {
+    if (activeLevel.validation) {
+      const structCheck = await checkCodeStructure(code, activeLevel.validation);
+      if (!structCheck.ok) {
+        banner.textContent = I18N[lang].shortcutFail;
+        banner.className = "fail";
+        return;
+      }
+    }
+
+    const testResult = await runTestCases(code, activeLevel.testCases);
+    if (testResult.error) {
+      consoleEl.textContent = `Error:\n${testResult.error}`;
       banner.textContent = I18N[lang].fail;
       banner.className = "fail";
+      return;
     }
-  });
 
-  applyLang();
-  await loadLevels();
+    const summaryLines = testResult.results.map((r, i) => {
+      const tag = r.label?.[lang] || r.label?.en || `Test ${i + 1}`;
+      return `${r.matched ? "✅" : "❌"} ${tag} (${r.call})`;
+    });
+    consoleEl.textContent = summaryLines.join("\n");
+
+    if (!testResult.passed) {
+      banner.textContent = I18N[lang].shortcutFail;
+      banner.className = "fail";
+      return;
+    }
+  } else {
+    const { output, error } = await runPythonCode(code);
+    consoleEl.textContent = error ? `Error:\n${error}` : output || "(no output)";
+
+    if (error || output !== activeLevel.expectedOutput) {
+      banner.textContent = I18N[lang].fail;
+      banner.className = "fail";
+      return;
+    }
+
+    if (activeLevel.validation) {
+      const check = await checkCodeStructure(code, activeLevel.validation);
+      if (!check.ok) {
+        banner.textContent = I18N[lang].shortcutFail;
+        banner.className = "fail";
+        return;
+      }
+    }
+  }
+
+  Storage.markCompleted(activeLevel.id, activeLevel.points);
+  banner.textContent = I18N[lang].pass;
+  banner.className = "pass";
   renderDashboard();
-  initPyodide();
+  triggerConfetti();
+  speakVictory(lang);
 });
