@@ -15,5 +15,156 @@
   "hints": {
     "en": "Use print(part1 + part2) to join both strings with no space in between.",
     "fa": "برای چسباندن دو رشته بدون فاصله از print(part1 + part2) استفاده کنید."
-  }
+  },
+  "questions": [
+    {
+      "id": "w1-l3-q1",
+      "type": "code",
+      "prompt": {
+        "en": "Combine part1 = 'Py' and part2 = 'thon' and print 'Python'.",
+        "fa": "part1 = 'Py' و part2 = 'thon' را ترکیب کنید و 'Python' را چاپ کنید."
+      },
+      "starterCode": "part1 = 'Py'\npart2 = 'thon'\n",
+      "expectedOutput": "Python",
+      "hint": {
+        "en": "Use print(part1 + part2).",
+        "fa": "از print(part1 + part2) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l3-q2",
+      "type": "code",
+      "prompt": {
+        "en": "Join first = 'Code' and last = 'Quest' with a space in between and print it.",
+        "fa": "first = 'Code' و last = 'Quest' را با یک فاصله وسط آن‌ها بچسبانید و چاپ کنید."
+      },
+      "starterCode": "first = 'Code'\nlast = 'Quest'\n",
+      "expectedOutput": "Code Quest",
+      "hint": {
+        "en": "Use print(first + ' ' + last).",
+        "fa": "از print(first + ' ' + last) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l3-q3",
+      "type": "code",
+      "prompt": {
+        "en": "Repeat 'ha' 3 times using * and print 'hahaha'.",
+        "fa": "رشته 'ha' را با عملگر * سه بار تکرار کنید و 'hahaha' را چاپ کنید."
+      },
+      "starterCode": "laugh = 'ha'\n",
+      "expectedOutput": "hahaha",
+      "hint": {
+        "en": "Use print(laugh * 3).",
+        "fa": "از print(laugh * 3) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l3-q4",
+      "type": "quiz",
+      "prompt": {
+        "en": "What does '3' + '4' produce in Python?",
+        "fa": "حاصل '3' + '4' در پایتون چیست؟"
+      },
+      "options": {
+        "en": ["'34'", "7", "TypeError", "12"],
+        "fa": ["'34'", "7", "خطای TypeError", "12"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Both operands are strings, so + concatenates them.",
+        "fa": "هر دو مقدار رشته هستند، بنابراین + آن‌ها را به هم می‌چسباند."
+      }
+    },
+    {
+      "id": "w1-l3-q5",
+      "type": "code",
+      "prompt": {
+        "en": "Use an f-string with name = 'Ada' to print 'Hello, Ada!'.",
+        "fa": "با f-string و متغیر name = 'Ada' عبارت 'Hello, Ada!' را چاپ کنید."
+      },
+      "starterCode": "name = 'Ada'\n",
+      "expectedOutput": "Hello, Ada!",
+      "hint": {
+        "en": "Use print(f'Hello, {name}!').",
+        "fa": "از print(f'Hello, {name}!') استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l3-q6",
+      "type": "code",
+      "prompt": {
+        "en": "Combine 'Data' and 'Science' into one string and print it.",
+        "fa": "رشته‌های 'Data' و 'Science' را ترکیب کرده و چاپ کنید."
+      },
+      "starterCode": "a = 'Data'\nb = 'Science'\n",
+      "expectedOutput": "DataScience",
+      "hint": {
+        "en": "Use print(a + b).",
+        "fa": "از print(a + b) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l3-q7",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which method removes leading and trailing whitespace from a string?",
+        "fa": "کدام متد فضاهای خالی ابتدا و انتهای یک رشته را حذف می‌کند؟"
+      },
+      "options": {
+        "en": [".strip()", ".clean()", ".cut()", ".trim_all()"],
+        "fa": [".strip()", ".clean()", ".cut()", ".trim_all()"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "The string method is strip().",
+        "fa": "نام متد strip() است."
+      }
+    },
+    {
+      "id": "w1-l3-q8",
+      "type": "code",
+      "prompt": {
+        "en": "Print 'Level 3' using a variable level_num = 3 and an f-string.",
+        "fa": "با متغیر level_num = 3 و f-string عبارت 'Level 3' را چاپ کنید."
+      },
+      "starterCode": "level_num = 3\n",
+      "expectedOutput": "Level 3",
+      "hint": {
+        "en": "Use print(f'Level {level_num}').",
+        "fa": "از print(f'Level {level_num}') استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l3-q9",
+      "type": "code",
+      "prompt": {
+        "en": "Concatenate 'A', 'B', and 'C' with '-' between them to print 'A-B-C'.",
+        "fa": "حروف 'A'، 'B' و 'C' را با '-' بین آن‌ها بچسبانید تا 'A-B-C' چاپ شود."
+      },
+      "starterCode": "# Print A-B-C\n",
+      "expectedOutput": "A-B-C",
+      "hint": {
+        "en": "Use print('A' + '-' + 'B' + '-' + 'C').",
+        "fa": "از print('A' + '-' + 'B' + '-' + 'C') استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l3-q10",
+      "type": "quiz",
+      "prompt": {
+        "en": "Are Python strings immutable (cannot be changed in place by index assignment)?",
+        "fa": "آیا رشته‌ها در پایتون تغییرناپذیر (immutable) هستند؟"
+      },
+      "options": {
+        "en": ["Yes", "No", "Only single-character strings", "Only in Python 3"],
+        "fa": ["بله", "خیر", "فقط رشته‌های تک‌حرفی", "فقط در پایتون ۳"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Assigning s[0] = 'x' raises a TypeError.",
+        "fa": "تغییر مستقیم s[0] = 'x' باعث خطای TypeError می‌شود."
+      }
+    }
+  ]
 }
