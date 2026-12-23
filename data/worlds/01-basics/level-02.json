@@ -12,8 +12,164 @@
   },
   "starterCode": "x = 7\ny = 8\n# Print x + y\n",
   "expectedOutput": "15",
+  "validation": {
+    "requiredNames": ["x", "y"],
+    "requireAddition": true,
+    "forbidLiteralInPrint": true
+  },
   "hints": {
-    "en": "Pass x + y directly into print() without quotation marks.",
-    "fa": "عبارت x + y را بدون گیومه مستقیماً داخل print() قرار دهید."
-  }
+    "en": "Define x and y, and use + inside print() rather than typing 15 directly.",
+    "fa": "متغیرهای x و y را تعریف کنید و به جای نوشتن مستقیم ۱۵، از عملگر + داخل print() استفاده کنید."
+  },
+  "questions": [
+    {
+      "id": "w1-l2-q1",
+      "type": "code",
+      "prompt": {
+        "en": "Set x = 7 and y = 8, then print x + y.",
+        "fa": "مقادیر x = 7 و y = 8 را بدهید و x + y را چاپ کنید."
+      },
+      "starterCode": "x = 7\ny = 8\n",
+      "expectedOutput": "15",
+      "hint": {
+        "en": "Use print(x + y).",
+        "fa": "از print(x + y) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l2-q2",
+      "type": "code",
+      "prompt": {
+        "en": "Set a = 20 and b = 6, then print a - b.",
+        "fa": "مقادیر a = 20 و b = 6 را بدهید و a - b را چاپ کنید."
+      },
+      "starterCode": "a = 20\nb = 6\n",
+      "expectedOutput": "14",
+      "hint": {
+        "en": "Print the subtraction a - b.",
+        "fa": "تفاضل a - b را چاپ کنید."
+      }
+    },
+    {
+      "id": "w1-l2-q3",
+      "type": "code",
+      "prompt": {
+        "en": "Set width = 5 and height = 4, then print their product (width * height).",
+        "fa": "مقادیر width = 5 و height = 4 را بدهید و حاصل‌ضرب آن‌ها را چاپ کنید."
+      },
+      "starterCode": "width = 5\nheight = 4\n",
+      "expectedOutput": "20",
+      "hint": {
+        "en": "Use * for multiplication: print(width * height).",
+        "fa": "برای ضرب از * استفاده کنید: print(width * height)."
+      }
+    },
+    {
+      "id": "w1-l2-q4",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which operator performs exponentiation (powers) in Python?",
+        "fa": "کدام عملگر در پایتون توان محاسبه می‌کند؟"
+      },
+      "options": {
+        "en": ["**", "^", "^^", "pow() only"],
+        "fa": ["**", "^", "^^", "فقط pow()"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Two asterisks ** raise a number to a power.",
+        "fa": "دو ستاره ** عدد را به توان می‌رساند."
+      }
+    },
+    {
+      "id": "w1-l2-q5",
+      "type": "code",
+      "prompt": {
+        "en": "Set base = 2 and exp = 3, then print base ** exp.",
+        "fa": "مقادیر base = 2 و exp = 3 را بدهید و base ** exp را چاپ کنید."
+      },
+      "starterCode": "base = 2\nexp = 3\n",
+      "expectedOutput": "8",
+      "hint": {
+        "en": "2 to the power of 3 is 8.",
+        "fa": "۲ به توان ۳ برابر ۸ است."
+      }
+    },
+    {
+      "id": "w1-l2-q6",
+      "type": "code",
+      "prompt": {
+        "en": "Set total = 10, add 5 to total using +=, and print total.",
+        "fa": "مقدار total = 10 را بدهید، با += عدد ۵ را به آن اضافه کنید و total را چاپ کنید."
+      },
+      "starterCode": "total = 10\n",
+      "expectedOutput": "15",
+      "hint": {
+        "en": "Write total += 5 and then print(total).",
+        "fa": "بنویسید total += 5 و سپس print(total)."
+      }
+    },
+    {
+      "id": "w1-l2-q7",
+      "type": "quiz",
+      "prompt": {
+        "en": "What does floor division 9 // 2 evaluate to in Python?",
+        "fa": "حاصل تقسیم صحیح 9 // 2 در پایتون چیست؟"
+      },
+      "options": {
+        "en": ["4", "4.5", "5", "1"],
+        "fa": ["4", "4.5", "5", "1"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "// drops the decimal remainder.",
+        "fa": "عملگر // بخش اعشاری را حذف می‌کند."
+      }
+    },
+    {
+      "id": "w1-l2-q8",
+      "type": "code",
+      "prompt": {
+        "en": "Print the remainder of 10 divided by 3 using %.",
+        "fa": "باقی‌مانده تقسیم ۱۰ بر ۳ را با عملگر % چاپ کنید."
+      },
+      "starterCode": "# Remainder of 10 % 3\n",
+      "expectedOutput": "1",
+      "hint": {
+        "en": "Use print(10 % 3).",
+        "fa": "از print(10 % 3) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l2-q9",
+      "type": "code",
+      "prompt": {
+        "en": "Set n1 = 12 and n2 = 18, and print their sum.",
+        "fa": "مقادیر n1 = 12 و n2 = 18 را بدهید و مجموع آن‌ها را چاپ کنید."
+      },
+      "starterCode": "n1 = 12\nn2 = 18\n",
+      "expectedOutput": "30",
+      "hint": {
+        "en": "Use print(n1 + n2).",
+        "fa": "از print(n1 + n2) استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l2-q10",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which variable name is valid in Python?",
+        "fa": "کدام نام متغیر در پایتون معتبر است؟"
+      },
+      "options": {
+        "en": ["player_score", "2nd_place", "player-score", "class"],
+        "fa": ["player_score", "2nd_place", "player-score", "class"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Variable names cannot start with a digit or use hyphens or reserved keywords.",
+        "fa": "نام متغیر نباید با عدد شروع شود یا خط تیره و کلمات کلیدی رزرو شده داشته باشد."
+      }
+    }
+  ]
 }
