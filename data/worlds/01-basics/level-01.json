@@ -15,5 +15,156 @@
   "hints": {
     "en": "Put 'Hello World' inside the parentheses and quotes of print(), matching capitalization.",
     "fa": "عبارت 'Hello World' را داخل پرانتز و گیومه تابع print() بنویسید و به حروف بزرگ و کوچک دقت کنید."
-  }
+  },
+  "questions": [
+    {
+      "id": "w1-l1-q1",
+      "type": "code",
+      "prompt": {
+        "en": "Print 'Hello World' to the console.",
+        "fa": "عبارت 'Hello World' را در خروجی چاپ کنید."
+      },
+      "starterCode": "print('')",
+      "expectedOutput": "Hello World",
+      "hint": {
+        "en": "Write Hello World inside single or double quotes.",
+        "fa": "عبارت Hello World را داخل گیومه تک یا دوتایی بنویسید."
+      }
+    },
+    {
+      "id": "w1-l1-q2",
+      "type": "code",
+      "prompt": {
+        "en": "Print 'Python is fun!' to the console.",
+        "fa": "عبارت 'Python is fun!' را چاپ کنید."
+      },
+      "starterCode": "# Print Python is fun!\n",
+      "expectedOutput": "Python is fun!",
+      "hint": {
+        "en": "Use print(\"Python is fun!\").",
+        "fa": "از print(\"Python is fun!\") استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l1-q3",
+      "type": "code",
+      "prompt": {
+        "en": "Print the number 42.",
+        "fa": "عدد ۴۲ را چاپ کنید."
+      },
+      "starterCode": "# Print 42\n",
+      "expectedOutput": "42",
+      "hint": {
+        "en": "You can write print(42).",
+        "fa": "می‌توانید print(42) بنویسید."
+      }
+    },
+    {
+      "id": "w1-l1-q4",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which function displays output on the screen in Python?",
+        "fa": "کدام تابع در پایتون خروجی را روی صفحه نمایش می‌دهد؟"
+      },
+      "options": {
+        "en": ["print()", "echo()", "show()", "write()"],
+        "fa": ["print()", "echo()", "show()", "write()"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "It starts with the letter p.",
+        "fa": "با حرف p شروع می‌شود."
+      }
+    },
+    {
+      "id": "w1-l1-q5",
+      "type": "code",
+      "prompt": {
+        "en": "Print 'Hi' on the first line and 'There' on the second line.",
+        "fa": "'Hi' را در خط اول و 'There' را در خط دوم چاپ کنید."
+      },
+      "starterCode": "# Two print calls\n",
+      "expectedOutput": "Hi\nThere",
+      "hint": {
+        "en": "Call print('Hi') followed by print('There').",
+        "fa": "ابتدا print('Hi') و سپس print('There') را صدا بزنید."
+      }
+    },
+    {
+      "id": "w1-l1-q6",
+      "type": "quiz",
+      "prompt": {
+        "en": "What happens if you omit quotes around Hello inside print(Hello) when Hello is not defined?",
+        "fa": "اگر در print(Hello) گیومه را حذف کنید و Hello تعریف نشده باشد چه اتفاقی می‌افتد؟"
+      },
+      "options": {
+        "en": ["NameError", "SyntaxWarning", "ZeroDivisionError", "It prints Hello"],
+        "fa": ["خطای NameError", "هشدار SyntaxWarning", "خطای ZeroDivisionError", "عبارت Hello چاپ می‌شود"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Python treats unquoted words as variable names.",
+        "fa": "پایتون کلمات بدون گیومه را نام متغیر در نظر می‌گیرد."
+      }
+    },
+    {
+      "id": "w1-l1-q7",
+      "type": "code",
+      "prompt": {
+        "en": "Print 'Amber World' using print().",
+        "fa": "عبارت 'Amber World' را با print() چاپ کنید."
+      },
+      "starterCode": "print()",
+      "expectedOutput": "Amber World",
+      "hint": {
+        "en": "Pass 'Amber World' inside the parentheses.",
+        "fa": "'Amber World' را داخل پرانتز قرار دهید."
+      }
+    },
+    {
+      "id": "w1-l1-q8",
+      "type": "code",
+      "prompt": {
+        "en": "Print '2026' as text.",
+        "fa": "عدد ۲۰۲۶ را چاپ کنید."
+      },
+      "starterCode": "# Print 2026\n",
+      "expectedOutput": "2026",
+      "hint": {
+        "en": "Use print(2026) or print('2026').",
+        "fa": "از print(2026) یا print('2026') استفاده کنید."
+      }
+    },
+    {
+      "id": "w1-l1-q9",
+      "type": "quiz",
+      "prompt": {
+        "en": "How do you write a single-line comment in Python?",
+        "fa": "در پایتون چگونه یک توضیح تک‌خطی (کامنت) می‌نویسید؟"
+      },
+      "options": {
+        "en": ["# comment", "// comment", "/* comment */", "-- comment"],
+        "fa": ["# comment", "// comment", "/* comment */", "-- comment"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Python uses the hash symbol #.",
+        "fa": "پایتون از علامت # استفاده می‌کند."
+      }
+    },
+    {
+      "id": "w1-l1-q10",
+      "type": "code",
+      "prompt": {
+        "en": "Print 'Ready!' to finish Level 1 practice.",
+        "fa": "عبارت 'Ready!' را برای پایان تمرین سطح ۱ چاپ کنید."
+      },
+      "starterCode": "# Print Ready!\n",
+      "expectedOutput": "Ready!",
+      "hint": {
+        "en": "Don't forget the exclamation mark !",
+        "fa": "علامت تعجب ! را فراموش نکنید."
+      }
+    }
+  ]
 }
