@@ -16,8 +16,8 @@ const I18N = {
     scoreLabel: (pts) => `🏆 ${pts} pts`,
     pass: "Awesome! Output matches. You earned points!",
     fail: "Not quite yet. Check your output and try again.",
-    victoryVoice: "Victory! Awesome job solving this Python challenge!",
-    shortcutFail: "Output matches, but use the required variables/operations instead of hardcoding the answer."
+    shortcutFail: "Output matches, but use the required variables/operations instead of hardcoding the answer.",
+    victoryVoice: "Victory! Awesome job solving this Python challenge!"
   },
   fa: {
     dashTitle: "مرحله خود را انتخاب کنید",
@@ -35,8 +35,8 @@ const I18N = {
     scoreLabel: (pts) => `🏆 ${pts} امتیاز`,
     pass: "آفرین! خروجی درست است و امتیاز گرفتید!",
     fail: "هنوز درست نیست. خروجی را بررسی کنید و دوباره تلاش کنید.",
-    victoryVoice: "پیروزی! آفرین، این چالش پایتون را با موفقیت حل کردید!",
-    shortcutFail: "خروجی درست است، اما به جای نوشتن مستقیم جواب از متغیرها و عملیات خواسته‌شده استفاده کنید."
+    shortcutFail: "خروجی درست است، اما به جای نوشتن مستقیم جواب از متغیرها و عملیات خواسته‌شده استفاده کنید.",
+    victoryVoice: "پیروزی! آفرین، این چالش پایتون را با موفقیت حل کردید!"
   }
 };
 
@@ -218,65 +218,73 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   document.getElementById("btn-run").addEventListener("click", async () => {
-  if (!activeLevel) return;
-  const code = document.getElementById("code-editor").value;
-  const consoleEl = document.getElementById("console-output");
-  const banner = document.getElementById("result-banner");
-  const { lang } = Storage.get();
+    if (!activeLevel) return;
+    const code = document.getElementById("code-editor").value;
+    const consoleEl = document.getElementById("console-output");
+    const banner = document.getElementById("result-banner");
+    const { lang } = Storage.get();
 
-  if (Array.isArray(activeLevel.testCases) && activeLevel.testCases.length > 0) {
-    if (activeLevel.validation) {
-      const structCheck = await checkCodeStructure(code, activeLevel.validation);
-      if (!structCheck.ok) {
-        banner.textContent = I18N[lang].shortcutFail;
+    if (Array.isArray(activeLevel.testCases) && activeLevel.testCases.length > 0) {
+      if (activeLevel.validation && typeof checkCodeStructure === "function") {
+        const structCheck = await checkCodeStructure(code, activeLevel.validation);
+        if (!structCheck.ok) {
+          banner.textContent = I18N[lang].shortcutFail;
+          banner.className = "fail";
+          return;
+        }
+      }
+
+      if (typeof runTestCases === "function") {
+        const testResult = await runTestCases(code, activeLevel.testCases);
+        if (testResult.error) {
+          consoleEl.textContent = `Error:\n${testResult.error}`;
+          banner.textContent = I18N[lang].fail;
+          banner.className = "fail";
+          return;
+        }
+
+        const summaryLines = testResult.results.map((r, i) => {
+          const tag = r.label?.[lang] || r.label?.en || `Test ${i + 1}`;
+          return `${r.matched ? "✅" : "❌"} ${tag} (${r.call})`;
+        });
+        consoleEl.textContent = summaryLines.join("\n");
+
+        if (!testResult.passed) {
+          banner.textContent = I18N[lang].shortcutFail;
+          banner.className = "fail";
+          return;
+        }
+      }
+    } else {
+      const { output, error } = await runPythonCode(code);
+      consoleEl.textContent = error ? `Error:\n${error}` : output || "(no output)";
+
+      if (error || output !== activeLevel.expectedOutput) {
+        banner.textContent = I18N[lang].fail;
         banner.className = "fail";
         return;
       }
-    }
 
-    const testResult = await runTestCases(code, activeLevel.testCases);
-    if (testResult.error) {
-      consoleEl.textContent = `Error:\n${testResult.error}`;
-      banner.textContent = I18N[lang].fail;
-      banner.className = "fail";
-      return;
-    }
-
-    const summaryLines = testResult.results.map((r, i) => {
-      const tag = r.label?.[lang] || r.label?.en || `Test ${i + 1}`;
-      return `${r.matched ? "✅" : "❌"} ${tag} (${r.call})`;
-    });
-    consoleEl.textContent = summaryLines.join("\n");
-
-    if (!testResult.passed) {
-      banner.textContent = I18N[lang].shortcutFail;
-      banner.className = "fail";
-      return;
-    }
-  } else {
-    const { output, error } = await runPythonCode(code);
-    consoleEl.textContent = error ? `Error:\n${error}` : output || "(no output)";
-
-    if (error || output !== activeLevel.expectedOutput) {
-      banner.textContent = I18N[lang].fail;
-      banner.className = "fail";
-      return;
-    }
-
-    if (activeLevel.validation) {
-      const check = await checkCodeStructure(code, activeLevel.validation);
-      if (!check.ok) {
-        banner.textContent = I18N[lang].shortcutFail;
-        banner.className = "fail";
-        return;
+      if (activeLevel.validation && typeof checkCodeStructure === "function") {
+        const check = await checkCodeStructure(code, activeLevel.validation);
+        if (!check.ok) {
+          banner.textContent = I18N[lang].shortcutFail;
+          banner.className = "fail";
+          return;
+        }
       }
     }
-  }
 
-  Storage.markCompleted(activeLevel.id, activeLevel.points);
-  banner.textContent = I18N[lang].pass;
-  banner.className = "pass";
+    Storage.markCompleted(activeLevel.id, activeLevel.points);
+    banner.textContent = I18N[lang].pass;
+    banner.className = "pass";
+    renderDashboard();
+    triggerConfetti();
+    speakVictory(lang);
+  });
+
+  applyLang();
+  await loadLevels();
   renderDashboard();
-  triggerConfetti();
-  speakVictory(lang);
+  initPyodide();
 });
