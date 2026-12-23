@@ -15,5 +15,156 @@
   "hints": {
     "en": "Replace pass with print(i), keeping the 4-space indentation.",
     "fa": "به جای pass عبارت print(i) را بنویسید و تورفتگی ۴ کاراکتری را حفظ کنید."
-  }
+  },
+  "questions": [
+    {
+      "id": "w2-l1-q1",
+      "type": "code",
+      "prompt": {
+        "en": "Print 0, 1, 2 on separate lines using a for loop and range(3).",
+        "fa": "با حلقه for و range(3) اعداد ۰، ۱ و ۲ را در خطوط جداگانه چاپ کنید."
+      },
+      "starterCode": "for i in range(3):\n    pass\n",
+      "expectedOutput": "0\n1\n2",
+      "hint": {
+        "en": "Use print(i) inside the loop.",
+        "fa": "داخل حلقه از print(i) استفاده کنید."
+      }
+    },
+    {
+      "id": "w2-l1-q2",
+      "type": "code",
+      "prompt": {
+        "en": "Print 1, 2, 3 on separate lines using range(1, 4).",
+        "fa": "با range(1, 4) اعداد ۱، ۲ و ۳ را در خطوط جداگانه چاپ کنید."
+      },
+      "starterCode": "for i in range(1, 4):\n    pass\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": {
+        "en": "range(1, 4) generates 1, 2, 3.",
+        "fa": "range(1, 4) اعداد ۱، ۲ و ۳ را تولید می‌کند."
+      }
+    },
+    {
+      "id": "w2-l1-q3",
+      "type": "code",
+      "prompt": {
+        "en": "Print 'Loop' 3 times on separate lines using a for loop.",
+        "fa": "با یک حلقه for عبارت 'Loop' را ۳ بار در خطوط جداگانه چاپ کنید."
+      },
+      "starterCode": "for _ in range(3):\n    pass\n",
+      "expectedOutput": "Loop\nLoop\nLoop",
+      "hint": {
+        "en": "Replace pass with print('Loop').",
+        "fa": "به جای pass بنویسید print('Loop')."
+      }
+    },
+    {
+      "id": "w2-l1-q4",
+      "type": "quiz",
+      "prompt": {
+        "en": "How many numbers does range(5) generate?",
+        "fa": "تابع range(5) چند عدد تولید می‌کند؟"
+      },
+      "options": {
+        "en": ["5 (0 through 4)", "5 (1 through 5)", "4 (0 through 3)", "6 (0 through 5)"],
+        "fa": ["۵ عدد (۰ تا ۴)", "۵ عدد (۱ تا ۵)", "۴ عدد (۰ تا ۳)", "۶ عدد (۰ تا ۵)"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "It starts at 0 and stops before 5.",
+        "fa": "از ۰ شروع می‌شود و قبل از ۵ متوقف می‌شود."
+      }
+    },
+    {
+      "id": "w2-l1-q5",
+      "type": "code",
+      "prompt": {
+        "en": "Print each item in fruits = ['kiwi', 'plum'] on its own line.",
+        "fa": "هر عنصر لیست fruits = ['kiwi', 'plum'] را در یک خط جداگانه چاپ کنید."
+      },
+      "starterCode": "fruits = ['kiwi', 'plum']\nfor f in fruits:\n    pass\n",
+      "expectedOutput": "kiwi\nplum",
+      "hint": {
+        "en": "Use print(f) inside the loop.",
+        "fa": "داخل حلقه از print(f) استفاده کنید."
+      }
+    },
+    {
+      "id": "w2-l1-q6",
+      "type": "code",
+      "prompt": {
+        "en": "Print 0 and 1 on separate lines using range(2).",
+        "fa": "با range(2) اعداد ۰ و ۱ را در خطوط جداگانه چاپ کنید."
+      },
+      "starterCode": "for i in range(2):\n    pass\n",
+      "expectedOutput": "0\n1",
+      "hint": {
+        "en": "Use print(i).",
+        "fa": "از print(i) استفاده کنید."
+      }
+    },
+    {
+      "id": "w2-l1-q7",
+      "type": "quiz",
+      "prompt": {
+        "en": "What happens if indentation inside a for loop is missing?",
+        "fa": "اگر تورفتگی داخل حلقه for وجود نداشته باشد چه اتفاقی می‌افتد؟"
+      },
+      "options": {
+        "en": ["IndentationError", "ZeroDivisionError", "KeyError", "No error"],
+        "fa": ["خطای IndentationError", "خطای ZeroDivisionError", "خطای KeyError", "هیچ خطایی رخ نمی‌دهد"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "Python relies on indentation to define code blocks.",
+        "fa": "پایتون برای تشخیص بلوک‌های کد به تورفتگی وابسته است."
+      }
+    },
+    {
+      "id": "w2-l1-q8",
+      "type": "code",
+      "prompt": {
+        "en": "Print 3, 2, 1 on separate lines using range(3, 0, -1).",
+        "fa": "با range(3, 0, -1) اعداد ۳، ۲ و ۱ را در خطوط جداگانه چاپ کنید."
+      },
+      "starterCode": "for n in range(3, 0, -1):\n    pass\n",
+      "expectedOutput": "3\n2\n1",
+      "hint": {
+        "en": "A negative step counts backward.",
+        "fa": "گام منفی شمارش را معکوس می‌کند."
+      }
+    },
+    {
+      "id": "w2-l1-q9",
+      "type": "code",
+      "prompt": {
+        "en": "Print numbers 5 and 6 on separate lines using range(5, 7).",
+        "fa": "با range(5, 7) اعداد ۵ و ۶ را در خطوط جداگانه چاپ کنید."
+      },
+      "starterCode": "for x in range(5, 7):\n    pass\n",
+      "expectedOutput": "5\n6",
+      "hint": {
+        "en": "Use print(x) inside the loop.",
+        "fa": "داخل حلقه print(x) بنویسید."
+      }
+    },
+    {
+      "id": "w2-l1-q10",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which keyword exits a loop early?",
+        "fa": "کدام کلمه کلیدی باعث خروج زودهنگام از حلقه می‌شود؟"
+      },
+      "options": {
+        "en": ["break", "skip", "stop", "exit_loop"],
+        "fa": ["break", "skip", "stop", "exit_loop"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "The keyword is break.",
+        "fa": "کلمه کلیدی break است."
+      }
+    }
+  ]
 }
