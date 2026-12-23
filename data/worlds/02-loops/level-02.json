@@ -15,5 +15,156 @@
   "hints": {
     "en": "Inside the loop, use total += n so total accumulates 1 + 2 + 3 + 4 + 5.",
     "fa": "داخل حلقه از total += n استفاده کنید تا مجموع ۱ تا ۵ در total جمع شود."
-  }
+  },
+  "questions": [
+    {
+      "id": "w2-l2-q1",
+      "type": "code",
+      "prompt": {
+        "en": "Sum numbers from 1 to 5 using a loop and print the total.",
+        "fa": "اعداد ۱ تا ۵ را با حلقه جمع کرده و مجموع را چاپ کنید."
+      },
+      "starterCode": "total = 0\nfor n in range(1, 6):\n    pass\n\nprint(total)\n",
+      "expectedOutput": "15",
+      "hint": {
+        "en": "Replace pass with total += n.",
+        "fa": "به جای pass بنویسید total += n."
+      }
+    },
+    {
+      "id": "w2-l2-q2",
+      "type": "code",
+      "prompt": {
+        "en": "Sum numbers from 1 to 4 (1 + 2 + 3 + 4) using a loop and print the total.",
+        "fa": "مجموع اعداد ۱ تا ۴ را با حلقه حساب کرده و چاپ کنید."
+      },
+      "starterCode": "total = 0\nfor n in range(1, 5):\n    pass\n\nprint(total)\n",
+      "expectedOutput": "10",
+      "hint": {
+        "en": "Use total += n inside the loop.",
+        "fa": "داخل حلقه از total += n استفاده کنید."
+      }
+    },
+    {
+      "id": "w2-l2-q3",
+      "type": "code",
+      "prompt": {
+        "en": "Sum all numbers in nums = [3, 7, 10] using a loop and print the result.",
+        "fa": "همه اعداد لیست nums = [3, 7, 10] را با حلقه جمع کرده و نتیجه را چاپ کنید."
+      },
+      "starterCode": "nums = [3, 7, 10]\ntotal = 0\nfor x in nums:\n    pass\n\nprint(total)\n",
+      "expectedOutput": "20",
+      "hint": {
+        "en": "Use total += x inside the loop.",
+        "fa": "داخل حلقه از total += x استفاده کنید."
+      }
+    },
+    {
+      "id": "w2-l2-q4",
+      "type": "quiz",
+      "prompt": {
+        "en": "Why do we usually initialize an accumulator variable like total = 0 before a sum loop?",
+        "fa": "چرا معمولاً قبل از حلقه جمع، متغیری مانند total = 0 مقداردهی اولیه می‌شود؟"
+      },
+      "options": {
+        "en": ["So total starts at zero before adding elements", "Because Python forbids += on new variables without assignment", "Both A and B", "To stop the loop after one run"],
+        "fa": ["تا جمع از صفر شروع شود", "چون جمع ترکیبی روی متغیر تعریف‌نشده خطا می‌دهد", "هر دو گزینه اول و دوم", "برای توقف حلقه پس از یک بار اجرا"]
+      },
+      "answerIndex": 2,
+      "hint": {
+        "en": "Both starting at 0 and defining the variable beforehand are essential.",
+        "fa": "هم شروع از ۰ و هم تعریف قبلی متغیر ضروری است."
+      }
+    },
+    {
+      "id": "w2-l2-q5",
+      "type": "code",
+      "prompt": {
+        "en": "Calculate the sum of 1 to 3 and print it.",
+        "fa": "مجموع اعداد ۱ تا ۳ را محاسبه و چاپ کنید."
+      },
+      "starterCode": "total = 0\nfor i in range(1, 4):\n    total += i\n\n",
+      "expectedOutput": "6",
+      "hint": {
+        "en": "Add print(total) at the end.",
+        "fa": "در انتها print(total) را بنویسید."
+      }
+    },
+    {
+      "id": "w2-l2-q6",
+      "type": "code",
+      "prompt": {
+        "en": "Count how many items are in words = ['a', 'b', 'c', 'd'] using a loop counter and print it.",
+        "fa": "تعداد عناصر words = ['a', 'b', 'c', 'd'] را با یک شمارنده در حلقه بشمارید و چاپ کنید."
+      },
+      "starterCode": "words = ['a', 'b', 'c', 'd']\ncount = 0\nfor w in words:\n    pass\n\nprint(count)\n",
+      "expectedOutput": "4",
+      "hint": {
+        "en": "Increment count += 1 on each iteration.",
+        "fa": "در هر تکرار حلقه بنویسید count += 1."
+      }
+    },
+    {
+      "id": "w2-l2-q7",
+      "type": "quiz",
+      "prompt": {
+        "en": "What is the sum of range(4) (0 + 1 + 2 + 3)?",
+        "fa": "مجموع اعداد range(4) یعنی ۰ + ۱ + ۲ + ۳ چقدر است؟"
+      },
+      "options": {
+        "en": ["6", "10", "4", "3"],
+        "fa": ["6", "10", "4", "3"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "0 + 1 + 2 + 3 = 6.",
+        "fa": "۰ + ۱ + ۲ + ۳ = ۶."
+      }
+    },
+    {
+      "id": "w2-l2-q8",
+      "type": "code",
+      "prompt": {
+        "en": "Double each number in [1, 2, 3] and print their sum (2 + 4 + 6).",
+        "fa": "هر عدد در [1, 2, 3] را دو برابر کنید و مجموع آن‌ها (۲ + ۴ + ۶) را چاپ کنید."
+      },
+      "starterCode": "total = 0\nfor n in [1, 2, 3]:\n    total += n * 2\n\n",
+      "expectedOutput": "12",
+      "hint": {
+        "en": "Print total after the loop.",
+        "fa": "پس از حلقه total را چاپ کنید."
+      }
+    },
+    {
+      "id": "w2-l2-q9",
+      "type": "code",
+      "prompt": {
+        "en": "Sum only numbers greater than 5 from [2, 6, 4, 8] and print the result.",
+        "fa": "فقط اعداد بزرگ‌تر از ۵ را از [2, 6, 4, 8] جمع کنید و نتیجه را چاپ کنید."
+      },
+      "starterCode": "total = 0\nfor n in [2, 6, 4, 8]:\n    if n > 5:\n        total += n\n\n",
+      "expectedOutput": "14",
+      "hint": {
+        "en": "6 + 8 = 14; print(total) at the end.",
+        "fa": "۶ + ۸ = ۱۴؛ در انتها print(total) را بنویسید."
+      }
+    },
+    {
+      "id": "w2-l2-q10",
+      "type": "quiz",
+      "prompt": {
+        "en": "Which keyword skips the rest of the current loop iteration and moves to the next?",
+        "fa": "کدام کلمه کلیدی ادامه تکرار فعلی حلقه را رد کرده و به تکرار بعدی می‌رود؟"
+      },
+      "options": {
+        "en": ["continue", "pass_next", "next", "jump"],
+        "fa": ["continue", "pass_next", "next", "jump"]
+      },
+      "answerIndex": 0,
+      "hint": {
+        "en": "The keyword is continue.",
+        "fa": "کلمه کلیدی continue است."
+      }
+    }
+  ]
 }
