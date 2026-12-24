@@ -234,3 +234,38 @@ button:disabled { cursor: not-allowed; opacity: 0.4; }
   border-color: var(--accent);
   background: rgba(34, 197, 94, 0.16);
 }
+/* High-visibility Active Question Spotlight */
+.active-question-card {
+  margin-bottom: 1rem;
+  padding: 0.95rem 1.05rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+}
+
+.active-question-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.active-question-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.active-question-prompt {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.level-context-muted {
+  opacity: 0.82;
+  font-size: 0.95rem;
+}
