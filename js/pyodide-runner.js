@@ -37,24 +37,59 @@ tree = ast.parse(student_code)
 
 names_used = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
 has_add = any(isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add) for node in ast.walk(tree))
+has_loop = any(isinstance(node, (ast.For, ast.While)) for node in ast.walk(tree))
+func_defs = {node.name: node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
 
+call_names = set()
 printed_only_literal = False
-if rules.get("forbidLiteralInPrint"):
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "print":
-            if len(node.args) == 1 and isinstance(node.args[0], ast.Constant):
-                printed_only_literal = True
+printed_only_constant = False
+
+for node in ast.walk(tree):
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Name):
+            call_names.add(node.func.id)
+            if node.func.id == "print" and len(node.args) == 1:
+                arg = node.args[0]
+                if isinstance(arg, ast.Constant):
+                    printed_only_constant = True
+                    if isinstance(arg.value, str):
+                        printed_only_literal = True
+        elif isinstance(node.func, ast.Attribute):
+            call_names.add(node.func.attr)
+
+forbid_const_return = False
+if rules.get("forbidConstantReturn"):
+    for fn in func_defs.values():
+        for sub in ast.walk(fn):
+            if isinstance(sub, ast.Return) and isinstance(sub.value, ast.Constant):
+                forbid_const_return = True
 
 missing_names = [n for n in rules.get("requiredNames", []) if n not in names_used]
+missing_funcs = [f for f in rules.get("requiredFunctions", []) if f not in func_defs]
+missing_calls = [c for c in rules.get("requiredCallNames", []) if c not in call_names]
 
 result = {
     "ok": True,
     "missingNames": missing_names,
+    "missingFuncs": missing_funcs,
+    "missingCalls": missing_calls,
     "missingAdd": bool(rules.get("requireAddition")) and not has_add,
-    "printedLiteral": printed_only_literal
+    "missingLoop": bool(rules.get("requiredLoop")) and not has_loop,
+    "printedLiteral": bool(rules.get("forbidLiteralInPrint")) and printed_only_literal,
+    "printedConstant": bool(rules.get("forbidConstantPrint")) and printed_only_constant,
+    "forbidConstantReturn": forbid_const_return
 }
 
-if result["missingNames"] or result["missingAdd"] or result["printedLiteral"]:
+if (
+    result["missingNames"]
+    or result["missingFuncs"]
+    or result["missingCalls"]
+    or result["missingAdd"]
+    or result["missingLoop"]
+    or result["printedLiteral"]
+    or result["printedConstant"]
+    or result["forbidConstantReturn"]
+):
     result["ok"] = False
 
 json.dumps(result)
@@ -65,48 +100,5 @@ json.dumps(result)
     return JSON.parse(raw);
   } catch (err) {
     return { ok: false, syntaxError: err.message };
-  }
-}
-
-//tests
-async function runTestCases(code, testCases = []) {
-  if (!pyodideInstance) {
-    return { passed: false, results: [], error: "Python is still loading..." };
-  }
-
-  // Isolate student definitions in a fresh namespace so previous runs don't leak state
-  pyodideInstance.globals.set("student_code", code);
-  pyodideInstance.globals.set("test_cases_json", JSON.stringify(testCases));
-
-  const runnerScript = `
-import json
-
-ns = {}
-exec(student_code, ns)
-cases = json.loads(test_cases_json)
-results = []
-all_passed = True
-
-for c in cases:
-    expr = c["call"]
-    expected = c["expected"]
-    actual = eval(expr, {}, ns)
-    matched = (actual == expected)
-    if not matched:
-        all_passed = False
-    results.append({
-        "call": expr,
-        "matched": matched,
-        "label": c.get("label", {})
-    })
-
-json.dumps({"passed": all_passed, "results": results, "error": None})
-`;
-
-  try {
-    const raw = await pyodideInstance.runPythonAsync(runnerScript);
-    return JSON.parse(raw);
-  } catch (err) {
-    return { passed: false, results: [], error: err.message };
   }
 }
