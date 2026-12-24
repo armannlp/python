@@ -195,12 +195,27 @@ function ensureQuestionStripUI() {
   const editorCard = document.querySelector(".lesson-editor");
   const codeEditor = document.getElementById("code-editor");
   const lessonTitle = document.getElementById("lesson-title");
-  if (!lessonInfo || !editorCard || !codeEditor || !lessonTitle) return;
+  const lessonPoints = document.getElementById("lesson-points");
+  const lessonDesc = document.getElementById("lesson-desc");
+  const hintBox = document.querySelector(".hint-box");
+  if (!lessonInfo || !editorCard || !codeEditor || !lessonTitle || !lessonPoints) return;
 
-  // 1. Place Active Question Spotlight right at the top of .lesson-info
+  // Hide legacy #lesson-desc so prompts never appear after the title
+  if (lessonDesc) {
+    lessonDesc.classList.add("hidden");
+  }
+
+  // Group points badge + title into a clean card header
+  const headerRow = document.createElement("div");
+  headerRow.className = "lesson-info-header";
+  lessonInfo.insertBefore(headerRow, lessonTitle);
+  headerRow.appendChild(lessonTitle);
+  headerRow.appendChild(lessonPoints);
+
+  // Place Active Question Spotlight right below the header
   const spotlight = document.createElement("div");
   spotlight.id = "active-question-spotlight";
-  spotlight.className = "active-question-card hidden";
+  spotlight.className = "active-question-card";
   spotlight.innerHTML = `
     <div class="active-question-top">
       <span id="q-active-label" class="active-question-label"></span>
@@ -208,9 +223,9 @@ function ensureQuestionStripUI() {
     </div>
     <p id="q-prompt-text" class="active-question-prompt"></p>
   `;
-  lessonInfo.insertBefore(spotlight, lessonTitle);
+  headerRow.insertAdjacentElement("afterend", spotlight);
 
-  // 2. Place 10-Question Tab Strip right below the level description
+  // Place 10-Question Tab Strip below the spotlight (and above hints)
   const stripWrap = document.createElement("div");
   stripWrap.id = "question-strip-wrap";
   stripWrap.className = "question-strip-wrap hidden";
@@ -221,7 +236,11 @@ function ensureQuestionStripUI() {
     </div>
     <div id="question-tabs" class="question-tabs"></div>
   `;
-  lessonInfo.appendChild(stripWrap);
+  if (hintBox) {
+    lessonInfo.insertBefore(stripWrap, hintBox);
+  } else {
+    lessonInfo.appendChild(stripWrap);
+  }
 
   const quizBox = document.createElement("div");
   quizBox.id = "quiz-options";
@@ -229,41 +248,54 @@ function ensureQuestionStripUI() {
   editorCard.insertBefore(quizBox, codeEditor);
 }
 
-function getActiveQuestion() {
-  if (!activeLevel || !Array.isArray(activeLevel.questions) || activeQuestionIndex < 0) {
-    return null;
-  }
-  return activeLevel.questions[activeQuestionIndex] || null;
-}
+function renderQuestionStrip() {
+  ensureQuestionStripUI();
+  const stripWrap = document.getElementById("question-strip-wrap");
+  const spotlight = document.getElementById("active-question-spotlight");
+  if (!stripWrap || !spotlight || !activeLevel) return;
 
-function renderQuizOptions(question, lang) {
-  const quizBox = document.getElementById("quiz-options");
-  const codeEditor = document.getElementById("code-editor");
-  if (!quizBox || !codeEditor) return;
+  const state = getState();
+  const lang = state.lang;
+  const questions = activeLevel.questions;
+  const activeQ = getActiveQuestion();
 
-  if (!question || question.type !== "quiz") {
-    quizBox.classList.add("hidden");
-    quizBox.innerHTML = "";
-    codeEditor.classList.remove("hidden");
-    return;
-  }
+  if (Array.isArray(questions) && questions.length > 0) {
+    const doneCount = questions.filter((q) => !!state.completedQuestions[q.id]).length;
+    stripWrap.classList.remove("hidden");
+    document.getElementById("q-strip-title").textContent = I18N[lang].practiceTitle;
+    document.getElementById("q-strip-counter").textContent =
+      I18N[lang].questionCounter(activeQuestionIndex + 1, questions.length, doneCount);
 
-  codeEditor.classList.add("hidden");
-  quizBox.classList.remove("hidden");
-  quizBox.innerHTML = "";
+    const tabsEl = document.getElementById("question-tabs");
+    tabsEl.innerHTML = "";
 
-  const opts = question.options?.[lang] || question.options?.en || [];
-  opts.forEach((optText, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `quiz-option-btn ${selectedQuizIndex === idx ? "selected" : ""}`;
-    btn.textContent = optText;
-    btn.addEventListener("click", () => {
-      selectedQuizIndex = idx;
-      renderQuizOptions(question, lang);
+    questions.forEach((q, idx) => {
+      const isDone = !!state.completedQuestions[q.id];
+      const isActive = activeQuestionIndex === idx;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `q-tab ${isActive ? "active" : ""} ${isDone ? "q-done" : ""}`;
+      btn.textContent = `${idx + 1}${isDone ? " ✓" : ""}`;
+      btn.addEventListener("click", () => selectQuestionTab(idx));
+      tabsEl.appendChild(btn);
     });
-    quizBox.appendChild(btn);
-  });
+  } else {
+    stripWrap.classList.add("hidden");
+  }
+
+  spotlight.classList.remove("hidden");
+  if (activeQ) {
+    const bonusPts = activeQ.points || QUESTION_BONUS_POINTS;
+    document.getElementById("q-active-label").textContent =
+      I18N[lang].activeQuestionLabel(activeQuestionIndex + 1, questions.length);
+    document.getElementById("q-bonus-badge").textContent = I18N[lang].bonusBadge(bonusPts);
+    document.getElementById("q-prompt-text").textContent = activeQ.prompt?.[lang] || activeQ.prompt?.en || "";
+  } else {
+    document.getElementById("q-active-label").textContent = "";
+    document.getElementById("q-bonus-badge").textContent = I18N[lang].pointsBadge(activeLevel.points);
+    document.getElementById("q-prompt-text").textContent =
+      activeLevel.description?.[lang] || activeLevel.description?.en || "";
+  }
 }
 
 function selectQuestionTab(index) {
@@ -361,7 +393,6 @@ function updateLessonTexts() {
 
   document.getElementById("lesson-points").textContent = I18N[lang].pointsBadge(activeLevel.points);
   document.getElementById("lesson-title").textContent = activeLevel.title?.[lang] || activeLevel.title?.en || "";
-  document.getElementById("lesson-desc").textContent = activeLevel.description?.[lang] || activeLevel.description?.en || "";
   document.getElementById("lesson-hint").textContent = activeQ
     ? (activeQ.hint?.[lang] || activeQ.hints?.[lang] || activeQ.hint?.en || "")
     : (activeLevel.hints?.[lang] || activeLevel.hints?.en || "");
